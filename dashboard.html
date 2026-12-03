@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>숏폼온 AI — 소상공인 AI 숏폼·셀프 마케팅 대시보드</title>
+  <title>숏폼온 AI — 소상공인 AI 셀프 마케팅 대시보드</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -21,7 +21,7 @@
       --border-soft: #f3e8e2;
       --green-bg: #ecfdf5;
       --green-text: #059669;
-      --shadow-sm: 0 4px 16px rgba(244, 114, 182, 0.06);
+      --shadow-sm: 0 6px 20px rgba(244, 114, 182, 0.07);
     }
 
     * {
@@ -42,51 +42,51 @@
 
     /* 상단 헤더 */
     .topbar {
-      min-height: 60px;
+      min-height: 62px;
+      padding: 10px 24px;
       background: rgba(255, 250, 245, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
-      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
       position: sticky;
       top: 0;
       z-index: 40;
-      flex-wrap: wrap;
     }
 
-    .brand-area {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .logo-badge {
+    .brand-badge {
       width: 32px;
       height: 32px;
       border-radius: 10px;
       background: linear-gradient(135deg, #f9a8d4, #f472b6);
       color: #fff;
+      font-weight: 800;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
       flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(244, 114, 182, 0.25);
     }
 
-    .brand-title {
+    .brand-name {
       font-weight: 800;
       font-size: 16px;
       letter-spacing: -0.3px;
       white-space: nowrap;
     }
 
-    .breadcrumb {
+    .page-title {
       font-size: 13px;
       color: var(--text-muted);
       white-space: nowrap;
@@ -94,14 +94,14 @@
       text-overflow: ellipsis;
     }
 
-    .store-pill {
+    .cat-pill {
       background: var(--pink-light);
       color: #be185d;
       border: 1px solid var(--pink-border);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -112,35 +112,34 @@
       flex-wrap: wrap;
     }
 
-    .status-chip {
-      font-size: 11.5px;
-      font-weight: 600;
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 5px 10px;
       border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
       background: #fff;
       border: 1px solid var(--border-soft);
       color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
       white-space: nowrap;
     }
 
-    .status-chip.connected {
+    .chip.active-chip {
       background: var(--green-bg);
       border-color: #a7f3d0;
       color: var(--green-text);
     }
 
-    .dot {
+    .chip-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: currentColor;
-      flex-shrink: 0;
     }
 
-    .btn-outline {
+    .btn-ghost {
       background: #fff;
       border: 1px solid var(--border-soft);
       color: var(--text-dark);
@@ -149,16 +148,20 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-outline:hover {
-      border-color: var(--pink-pastel);
+    .btn-ghost:hover {
       background: var(--pink-light);
+      border-color: var(--pink-pastel);
     }
 
-    .btn-pink {
+    .btn-main {
       background: linear-gradient(135deg, #f9a8d4, #f472b6);
       border: none;
       color: #fff;
@@ -168,111 +171,112 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
-      transition: transform 0.12s, box-shadow 0.12s;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
       white-space: nowrap;
     }
 
-    .btn-pink:hover {
+    .btn-main:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.35);
+      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.34);
     }
 
-    .btn-pink:disabled {
+    .btn-main:disabled {
       opacity: 0.6;
       cursor: not-allowed;
       transform: none;
     }
 
     /* 레이아웃 */
-    .layout {
+    .shell {
       display: flex;
       flex: 1;
     }
 
     .sidebar {
-      width: 248px;
+      width: 246px;
       border-right: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.5);
       padding: 20px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.45);
       flex-shrink: 0;
     }
 
-    .nav-list {
+    .side-nav {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .side-btn {
+      width: 100%;
       padding: 11px 14px;
       border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
       border: 1px solid transparent;
       background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
       text-align: left;
-      transition: all 0.15s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.15s ease;
     }
 
-    .nav-item:hover {
+    .side-btn:hover {
       background: #fff;
       color: var(--text-dark);
     }
 
-    .nav-item.active {
+    .side-btn.active {
       background: var(--pink-light);
       color: #be185d;
       border-color: var(--pink-border);
-    }
-
-    .mission-box {
-      background: linear-gradient(180deg, #fff5f9 0%, #ffeef6 100%);
-      border: 1px solid var(--pink-border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-top: 18px;
-    }
-
-    .mission-label {
-      font-size: 11px;
       font-weight: 700;
+    }
+
+    .mission-card {
+      margin-top: 18px;
+      padding: 15px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fff6fa 0%, #ffedf5 100%);
+      border: 1px solid var(--pink-border);
+    }
+
+    .mission-tag {
+      font-size: 11px;
+      font-weight: 800;
       color: #db2777;
       margin-bottom: 6px;
     }
 
-    .mission-text {
+    .mission-desc {
       font-size: 12.5px;
       line-height: 1.5;
       color: var(--text-dark);
       margin-bottom: 11px;
     }
 
-    .back-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: 12px;
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .main-content {
+    .main-area {
       flex: 1;
       padding: 24px 28px;
-      max-width: 1260px;
+      max-width: 1240px;
       width: 100%;
       min-width: 0;
     }
 
-    /* 카드 & 그리드 */
-    .kpi-grid {
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
@@ -287,23 +291,44 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .kpi-title {
+    .kpi-label {
       font-size: 12px;
-      color: var(--text-muted);
       font-weight: 600;
+      color: var(--text-muted);
       margin-bottom: 6px;
     }
 
-    .kpi-value {
+    .kpi-num {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: -0.5px;
       margin-bottom: 4px;
     }
 
-    .kpi-sub {
+    .kpi-note {
       font-size: 11.5px;
       font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
     .two-col {
@@ -312,83 +337,57 @@
       gap: 18px;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .section-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    /* 콘텐츠 리스트 */
-    .content-list {
+    .item-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .content-row {
+    .item-row {
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 15px 16px;
       background: #fffdfb;
+      border-radius: 14px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      transition: border-color 0.15s;
     }
 
-    .content-row:hover {
-      border-color: var(--pink-pastel);
-    }
-
-    .meta-line {
+    .item-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-      margin-bottom: 5px;
       flex-wrap: wrap;
+      font-size: 12px;
+      margin-bottom: 4px;
     }
 
-    .channel-tag {
+    .item-channel {
       color: #db2777;
       font-weight: 700;
     }
 
-    .cat-tag {
+    .item-cat {
       color: var(--text-muted);
     }
 
-    .row-title {
-      font-weight: 700;
+    .item-title {
       font-size: 14px;
+      font-weight: 700;
       color: var(--text-dark);
       word-break: break-word;
     }
 
-    .row-body {
+    .item-body {
       font-size: 12.5px;
       color: var(--text-muted);
-      margin-top: 4px;
       line-height: 1.45;
+      margin-top: 4px;
       word-break: break-word;
     }
 
-    .row-actions {
+    .item-controls {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -396,7 +395,7 @@
       flex-wrap: wrap;
     }
 
-    .badge-status {
+    .status-pill {
       padding: 6px 10px;
       border-radius: 999px;
       font-size: 11.5px;
@@ -406,19 +405,19 @@
       white-space: nowrap;
     }
 
-    .badge-scheduled {
+    .pill-reserved {
       background: var(--pink-light);
       color: #be185d;
       border-color: var(--pink-border);
     }
 
-    .badge-done {
+    .pill-done {
       background: var(--green-bg);
       color: var(--green-text);
       border-color: #a7f3d0;
     }
 
-    .btn-del {
+    .btn-delete {
       background: #fff;
       border: 1px solid #fecdd3;
       color: #e11d48;
@@ -430,16 +429,15 @@
       white-space: nowrap;
     }
 
-    .btn-del:hover {
+    .btn-delete:hover {
       background: #fff1f2;
     }
 
-    /* 스튜디오 폼 */
-    .form-group {
+    .field {
       margin-bottom: 15px;
     }
 
-    .form-label {
+    .field-label {
       display: block;
       font-size: 12.5px;
       font-weight: 700;
@@ -447,7 +445,7 @@
       color: var(--text-dark);
     }
 
-    .input, .select, .textarea {
+    .control {
       width: 100%;
       padding: 11px 13px;
       border-radius: 12px;
@@ -458,89 +456,89 @@
       outline: none;
     }
 
-    .input:focus, .select:focus, .textarea:focus {
+    .control:focus {
       border-color: var(--pink-main);
       background: #fff;
     }
 
-    .textarea {
+    .control-area {
       min-height: 92px;
       resize: vertical;
       line-height: 1.55;
     }
 
-    .chip-group {
+    .tag-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .choice-chip {
+    .tag-btn {
       padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid var(--border-soft);
       background: #fff;
+      color: var(--text-muted);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      color: var(--text-muted);
     }
 
-    .choice-chip.active {
+    .tag-btn.active {
       background: var(--pink-pastel);
-      color: #fff;
       border-color: var(--pink-pastel);
+      color: #fff;
     }
 
-    .scenes-grid {
+    .cut-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin-bottom: 15px;
     }
 
-    .scene-card {
+    .cut-box {
       background: var(--pink-light);
       border: 1px solid var(--pink-border);
       border-radius: 12px;
       padding: 11px;
     }
 
-    .scene-step {
+    .cut-label {
       font-size: 11px;
       font-weight: 800;
       color: #db2777;
       margin-bottom: 5px;
     }
 
-    .scene-input {
+    .cut-input {
       width: 100%;
       border: none;
-      background: rgba(255, 255, 255, 0.9);
       border-radius: 8px;
       padding: 7px 8px;
       font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text-dark);
     }
 
-    .studio-actions {
+    .action-pair {
       display: grid;
       grid-template-columns: 1fr 1.3fr;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
-    /* AR 3x3 촬영 뷰어 */
-    .ar-layout {
+    /* AR 3x3 뷰어 */
+    .ar-grid {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 350px 1fr;
       gap: 22px;
       align-items: start;
     }
 
-    .phone-frame {
+    .viewfinder {
       width: 100%;
-      max-width: 360px;
+      max-width: 350px;
       margin: 0 auto;
       aspect-ratio: 9 / 16;
       background: #1c1917;
@@ -548,30 +546,30 @@
       border: 6px solid #292524;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.14);
     }
 
-    #cameraVideo {
+    #arVideo {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .ar-placeholder {
+    .ar-empty {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #fafaf9;
       text-align: center;
       padding: 20px;
+      color: #fafaf9;
       background: radial-gradient(circle at center, #44403c 0%, #1c1917 100%);
     }
 
-    .grid-3x3 {
+    .grid-overlay {
       position: absolute;
       inset: 0;
       display: grid;
@@ -580,23 +578,22 @@
       pointer-events: none;
     }
 
-    .grid-cell {
+    .cell-box {
       border: 1px solid rgba(255, 255, 255, 0.35);
-      position: relative;
     }
 
-    .grid-cell.center {
+    .cell-box.focus-cell {
       border: 2px solid #f9a8d4;
-      background: rgba(249, 168, 212, 0.08);
+      background: rgba(249, 168, 212, 0.1);
     }
 
-    .safe-zone-overlay {
+    .safe-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
     }
 
-    .safe-bottom {
+    .safe-bottom-bar {
       position: absolute;
       bottom: 0;
       left: 0;
@@ -610,11 +607,11 @@
       color: #fff;
       font-size: 11px;
       font-weight: 700;
-      text-align: center;
       padding: 0 8px;
+      text-align: center;
     }
 
-    .safe-right {
+    .safe-side-bar {
       position: absolute;
       top: 25%;
       right: 0;
@@ -631,19 +628,18 @@
       font-weight: 700;
     }
 
-    .ar-hud-top {
+    .ar-top-hud {
       position: absolute;
       top: 12px;
       left: 12px;
       right: 12px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 6px;
       pointer-events: none;
     }
 
-    .hud-pill {
+    .hud-tag {
       background: rgba(28, 25, 23, 0.72);
       color: #fff;
       padding: 5px 10px;
@@ -652,8 +648,8 @@
       font-weight: 600;
     }
 
-    /* 리뷰 카드 */
-    .review-card {
+    /* 리뷰 */
+    .review-item {
       border: 1px solid var(--border-soft);
       border-radius: 16px;
       padding: 16px;
@@ -661,7 +657,7 @@
       margin-bottom: 14px;
     }
 
-    .review-reply-box {
+    .reply-box {
       margin-top: 12px;
       background: var(--pink-light);
       border: 1px solid var(--pink-border);
@@ -669,17 +665,18 @@
       padding: 12px;
     }
 
-    /* 모바일 하단 내비게이션 & 미션 카드 */
-    .mobile-bottom-nav {
+    /* 모바일 UI */
+    .mobile-mission {
       display: none;
+      margin-bottom: 16px;
     }
 
-    .mobile-mission-banner {
+    .bottom-bar {
       display: none;
     }
 
     /* 모달 & 토스트 */
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(41, 37, 36, 0.45);
@@ -690,20 +687,20 @@
       padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .modal-bg.open {
       display: flex;
     }
 
-    .modal-box {
+    .modal-panel {
       background: #fff;
       border-radius: 20px;
       padding: 22px;
-      width: 440px;
+      width: 430px;
       max-width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
     }
 
-    .toast {
+    .toast-msg {
       position: fixed;
       bottom: 24px;
       right: 24px;
@@ -713,39 +710,27 @@
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
       opacity: 0;
-      transform: translateY(12px);
-      transition: all 0.2s;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
       z-index: 70;
       pointer-events: none;
       max-width: calc(100vw - 32px);
     }
 
-    .toast.show {
+    .toast-msg.show {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* 태블릿 & 스마트폰 반응형 */
     @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .two-col, .ar-layout { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .two-col, .ar-grid { grid-template-columns: 1fr; }
       .sidebar { display: none; }
-      .main-content { padding: 18px 16px 88px; }
-      .mobile-mission-banner {
-        display: block;
-        margin-bottom: 16px;
-      }
-      .mobile-bottom-nav {
+      .main-area { padding: 18px 16px 90px; }
+      .mobile-mission { display: block; }
+
+      .bottom-bar {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
         position: fixed;
@@ -758,7 +743,8 @@
         padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
         z-index: 45;
       }
-      .mobile-nav-btn {
+
+      .bottom-btn {
         border: none;
         background: transparent;
         display: flex;
@@ -773,16 +759,14 @@
         color: var(--text-muted);
         cursor: pointer;
       }
-      .mobile-nav-btn.active {
+
+      .bottom-btn.active {
         color: #be185d;
         background: var(--pink-light);
         font-weight: 700;
       }
-      .mobile-nav-icon {
-        font-size: 16px;
-        line-height: 1;
-      }
-      .toast {
+
+      .toast-msg {
         bottom: calc(74px + env(safe-area-inset-bottom));
         right: 16px;
         left: 16px;
@@ -792,151 +776,133 @@
 
     @media (max-width: 600px) {
       .topbar { padding: 10px 14px; }
-      .breadcrumb { display: none; }
-      .status-chip { padding: 4px 8px; font-size: 11px; }
-      .btn-outline { padding: 6px 10px; font-size: 11.5px; }
+      .page-title { display: none; }
+      .chip { padding: 4px 8px; font-size: 11px; }
+      .btn-ghost { padding: 6px 10px; font-size: 11.5px; }
       .card { padding: 16px; border-radius: 16px; }
-      .kpi-value { font-size: 21px; }
-      .content-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .row-actions {
-        width: 100%;
-        justify-content: flex-end;
-      }
-      .scenes-grid {
-        grid-template-columns: 1fr;
-      }
-      .studio-actions {
-        grid-template-columns: 1fr;
-      }
+      .kpi-num { font-size: 21px; }
+      .item-row { flex-direction: column; align-items: flex-start; }
+      .item-controls { width: 100%; justify-content: flex-end; }
+      .cut-grid, .action-pair { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- 상단 네비게이션 -->
   <header class="topbar">
-    <div class="brand-area">
-      <div class="logo-badge">숏</div>
-      <span class="brand-title">숏폼온 AI</span>
-      <span class="breadcrumb" id="headerBreadcrumb">대시보드 개요</span>
-      <span class="store-pill" id="headerCategoryPill">카페·디저트</span>
+    <div class="brand-left">
+      <div class="brand-badge">숏</div>
+      <span class="brand-name">숏폼온 AI</span>
+      <span class="page-title" id="topPageTitle">대시보드 개요</span>
+      <span class="cat-pill" id="topCategoryPill">카페·디저트</span>
     </div>
+
     <div class="topbar-right">
-      <span class="status-chip" id="aiEngineStatus">
-        <span class="dot"></span>
-        <span id="aiEngineText">스마트 Rule-LLM</span>
+      <span class="chip" id="aiChip">
+        <span class="chip-dot"></span>
+        <span id="aiChipText">스마트 Rule-LLM</span>
       </span>
-      <span class="status-chip" id="dbStatusChip">
-        <span class="dot"></span>
-        <span id="dbStatusText">DB 연결 중...</span>
+      <span class="chip" id="dbChip">
+        <span class="chip-dot"></span>
+        <span id="dbChipText">DB 연결 중...</span>
       </span>
-      <button class="btn-outline" onclick="openApiModal()">AI 키</button>
-      <button class="btn-outline" onclick="location.href='index.html'">메인</button>
+      <button type="button" class="btn-ghost" onclick="openKeyModal()">AI 키</button>
+      <a href="index.html" class="btn-ghost">메인</a>
     </div>
   </header>
 
-  <div class="layout">
-    <!-- 좌측 사이드바 (PC/태블릿) -->
+  <div class="shell">
     <aside class="sidebar">
       <div>
-        <nav class="nav-list">
-          <button class="nav-item active" data-tab="overview" onclick="switchTab('overview', '대시보드 개요')">
+        <nav class="side-nav">
+          <button type="button" class="side-btn active" data-tab="overview" onclick="changeTab('overview', '대시보드 개요')">
             📊 대시보드 개요
           </button>
-          <button class="nav-item" data-tab="studio" onclick="switchTab('studio', '숏폼 콘티 · 카피 스튜디오')">
+          <button type="button" class="side-btn" data-tab="studio" onclick="changeTab('studio', '숏폼 콘티 · 카피 스튜디오')">
             🪄 숏폼 콘티 · 카피 스튜디오
           </button>
-          <button class="nav-item" data-tab="ar" onclick="switchTab('ar', 'AR 3x3 촬영 뷰어')">
+          <button type="button" class="side-btn" data-tab="ar" onclick="changeTab('ar', 'AR 3x3 촬영 뷰어')">
             📷 AR 3x3 촬영 뷰어
           </button>
-          <button class="nav-item" data-tab="calendar" onclick="switchTab('calendar', '마케팅 캘린더')">
+          <button type="button" class="side-btn" data-tab="calendar" onclick="changeTab('calendar', '마케팅 캘린더')">
             🗓️ 마케팅 캘린더
           </button>
-          <button class="nav-item" data-tab="reviews" onclick="switchTab('reviews', 'AI 고객 리뷰 답글')">
+          <button type="button" class="side-btn" data-tab="reviews" onclick="changeTab('reviews', 'AI 고객 리뷰 답글')">
             💬 AI 고객 리뷰 답글
           </button>
         </nav>
 
-        <div class="mission-box">
-          <div class="mission-label">오늘의 숏폼·마케팅 미션</div>
-          <p class="mission-text">
-            '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티를 만들고 DB에 저장해 보세요!
-          </p>
-          <button class="btn-pink" style="width:100%;" onclick="applyTodayMission()">바로 작성하기</button>
+        <div class="mission-card">
+          <div class="mission-tag">오늘의 숏폼·마케팅 미션</div>
+          <p class="mission-desc">'비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티를 만들고 DB에 저장해 보세요!</p>
+          <button type="button" class="btn-main" style="width:100%;" onclick="runTodayMission()">바로 작성하기</button>
         </div>
       </div>
 
-      <a href="index.html" class="back-link">← 서비스 소개 메인으로</a>
+      <a href="index.html" class="btn-ghost" style="justify-content:center; margin-top:16px;">← 서비스 메인으로</a>
     </aside>
 
-    <!-- 메인 콘텐츠 영역 -->
-    <main class="main-content">
-
-      <!-- 모바일용 오늘의 미션 카드 -->
-      <div class="mission-box mobile-mission-banner">
+    <main class="main-area">
+      <div class="mission-card mobile-mission">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
-            <div class="mission-label">오늘의 숏폼 미션</div>
-            <p class="mission-text" style="margin-bottom:0;">'비 오는 날 수제 라떼 1+1' 콘티 생성</p>
+            <div class="mission-tag">오늘의 숏폼 미션</div>
+            <p class="mission-desc" style="margin-bottom:0;">'비 오는 날 수제 라떼 1+1' 콘티 생성</p>
           </div>
-          <button class="btn-pink" style="padding:8px 12px; font-size:12px;" onclick="applyTodayMission()">바로가기</button>
+          <button type="button" class="btn-main" style="padding:8px 12px; font-size:12px;" onclick="runTodayMission()">바로가기</button>
         </div>
       </div>
 
-      <!-- 1. 대시보드 개요 -->
-      <section id="tab-overview" class="tab-panel active">
-        <div class="kpi-grid">
+      <!-- 1. 개요 -->
+      <section id="panel-overview" class="panel active">
+        <div class="kpi-row">
           <div class="card">
-            <div class="kpi-title">DB 저장 콘텐츠 수</div>
-            <div class="kpi-value" id="kpiContentCount">0건</div>
-            <div class="kpi-sub" style="color:#db2777;">Supabase 실시간 동기화</div>
+            <div class="kpi-label">DB 저장 콘텐츠 수</div>
+            <div class="kpi-num" id="kpiTotal">0건</div>
+            <div class="kpi-note" style="color:#db2777;">Supabase 실시간 동기화</div>
           </div>
           <div class="card">
-            <div class="kpi-title">예상 3초 훅 유지율</div>
-            <div class="kpi-value" style="color:#059669;" id="kpiHookRate">76.8%</div>
-            <div class="kpi-sub" style="color:var(--text-muted);">AI 콘티 · 3x3 구도 기준</div>
+            <div class="kpi-label">예상 3초 훅 유지율</div>
+            <div class="kpi-num" style="color:#059669;">76.8%</div>
+            <div class="kpi-note">AI 콘티 · 3x3 구도 기준</div>
           </div>
           <div class="card">
-            <div class="kpi-title">미답변 고객 리뷰</div>
-            <div class="kpi-value" style="color:#e11d48;" id="kpiPendingReviews">0건</div>
-            <div class="kpi-sub" style="color:var(--text-muted);">AI 답글 대기 중</div>
+            <div class="kpi-label">미답변 고객 리뷰</div>
+            <div class="kpi-num" style="color:#e11d48;" id="kpiPending">0건</div>
+            <div class="kpi-note">AI 답글 대기 중</div>
           </div>
           <div class="card">
-            <div class="kpi-title">절감된 마케팅 대행비</div>
-            <div class="kpi-value" id="kpiSavedCost">120만원</div>
-            <div class="kpi-sub" style="color:var(--text-muted);">월 평균 외주 대비</div>
+            <div class="kpi-label">절감된 마케팅 대행비</div>
+            <div class="kpi-num" id="kpiSaved">120만원</div>
+            <div class="kpi-note">월 평균 외주 대비</div>
           </div>
         </div>
 
         <div class="card">
-          <div class="section-header">
+          <div class="card-head">
             <div>
-              <div class="section-title">최근 AI 생성 및 예약 콘텐츠</div>
-              <div class="section-sub">상태 배지를 누르면 '예약됨 ↔ 발행완료'가 즉시 바뀝니다.</div>
+              <div class="card-title">최근 AI 생성 및 예약 콘텐츠</div>
+              <div class="card-sub">상태 배지를 누르면 '예약됨 ↔ 발행완료'가 즉시 전환됩니다.</div>
             </div>
-            <button class="btn-pink" onclick="switchTab('studio', '숏폼 콘티 · 카피 스튜디오')">+ 새 콘텐츠</button>
+            <button type="button" class="btn-main" onclick="changeTab('studio', '숏폼 콘티 · 카피 스튜디오')">+ 새 콘텐츠</button>
           </div>
-          <div class="content-list" id="overviewContentList"></div>
+          <div class="item-list" id="overviewList"></div>
         </div>
       </section>
 
-      <!-- 2. 숏폼 콘티 · 카피 스튜디오 -->
-      <section id="tab-studio" class="tab-panel">
+      <!-- 2. 스튜디오 -->
+      <section id="panel-studio" class="panel">
         <div class="two-col">
           <div class="card">
-            <div class="section-header">
+            <div class="card-head">
               <div>
-                <div class="section-title">1. 홍보·콘티 조건 설정</div>
-                <div class="section-sub">업종과 키워드를 입력하면 10초 숏폼 구조를 설계합니다.</div>
+                <div class="card-title">1. 홍보·콘티 조건 설정</div>
+                <div class="card-sub">업종과 키워드에 맞춰 10초 숏폼 구조를 만듭니다.</div>
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">매장 업종</label>
-              <select class="select" id="studioCategory" onchange="syncCategoryBadge()">
+            <div class="field">
+              <label class="field-label">매장 업종</label>
+              <select class="control" id="inputCategory" onchange="syncCategory()">
                 <option value="카페·디저트">카페·디저트</option>
                 <option value="음식점·배달">음식점·배달</option>
                 <option value="뷰티·네일">뷰티·네일</option>
@@ -945,259 +911,255 @@
               </select>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">발행 채널 선택</label>
-              <div class="chip-group" id="channelChips">
-                <button type="button" class="choice-chip active" data-val="인스타그램 릴스" onclick="selectChannel(this)">인스타그램 릴스</button>
-                <button type="button" class="choice-chip" data-val="유튜브 쇼츠" onclick="selectChannel(this)">유튜브 쇼츠</button>
-                <button type="button" class="choice-chip" data-val="당근마켓" onclick="selectChannel(this)">당근마켓</button>
+            <div class="field">
+              <label class="field-label">발행 채널 선택</label>
+              <div class="tag-row" id="channelGroup">
+                <button type="button" class="tag-btn active" data-val="인스타그램 릴스" onclick="pickChannel(this)">인스타그램 릴스</button>
+                <button type="button" class="tag-btn" data-val="유튜브 쇼츠" onclick="pickChannel(this)">유튜브 쇼츠</button>
+                <button type="button" class="tag-btn" data-val="당근마켓" onclick="pickChannel(this)">당근마켓</button>
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">콘티 톤앤매너</label>
-              <div class="chip-group" id="toneChips">
-                <button type="button" class="choice-chip active" data-val="감성·비주얼 중심" onclick="selectTone(this)">감성·비주얼 중심</button>
-                <button type="button" class="choice-chip" data-val="할인·혜택 임팩트" onclick="selectTone(this)">할인·혜택 임팩트</button>
-                <button type="button" class="choice-chip" data-val="사장님 진정성 스토리" onclick="selectTone(this)">사장님 진정성 스토리</button>
+            <div class="field">
+              <label class="field-label">콘티 톤앤매너</label>
+              <div class="tag-row" id="toneGroup">
+                <button type="button" class="tag-btn active" data-val="감성·비주얼 중심" onclick="pickTone(this)">감성·비주얼 중심</button>
+                <button type="button" class="tag-btn" data-val="할인·혜택 임팩트" onclick="pickTone(this)">할인·혜택 임팩트</button>
+                <button type="button" class="tag-btn" data-val="사장님 진정성 스토리" onclick="pickTone(this)">사장님 진정성 스토리</button>
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">홍보 키워드 / 이벤트 주제</label>
-              <input class="input" id="studioKeyword" value="비 오는 날 수제 라떼 1+1" placeholder="예: 갓 구운 소금빵 오후 2시 오픈런" />
+            <div class="field">
+              <label class="field-label">홍보 키워드 / 이벤트 주제</label>
+              <input class="control" id="inputKeyword" value="비 오는 날 수제 라떼 1+1" placeholder="예: 갓 구운 소금빵 오후 2시 오픈런" />
             </div>
 
-            <div class="form-group">
-              <label class="form-label">예약 발행일</label>
-              <input type="date" class="input" id="studioDate" value="2026-11-28" />
+            <div class="field">
+              <label class="field-label">예약 발행일</label>
+              <input type="date" class="control" id="inputDate" value="2026-12-05" />
             </div>
 
-            <button class="btn-pink" id="btnGenerateAI" style="width:100%; padding:13px;" onclick="generateScriptWithAI()">
+            <button type="button" class="btn-main" id="btnMakeCopy" style="width:100%; padding:13px;" onclick="makeShortformCopy()">
               🪄 AI 숏폼 콘티 & 문구 생성하기
             </button>
           </div>
 
           <div class="card">
-            <div class="section-header">
+            <div class="card-head">
               <div>
-                <div class="section-title">2. 생성 결과 미리보기 & 편집</div>
-                <div class="section-sub">문구를 수정한 뒤 Supabase DB에 바로 저장할 수 있습니다.</div>
+                <div class="card-title">2. 생성 결과 미리보기 & 편집</div>
+                <div class="card-sub">문구를 다듬은 뒤 Supabase DB에 바로 저장할 수 있습니다.</div>
               </div>
-              <span class="store-pill" id="previewChannelPill">인스타그램 릴스용</span>
+              <span class="cat-pill" id="previewChannelBadge">인스타그램 릴스용</span>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">추천 제목</label>
-              <input class="input" id="resultTitle" value="[카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티" />
+            <div class="field">
+              <label class="field-label">추천 제목</label>
+              <input class="control" id="outTitle" value="[카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티" />
             </div>
 
-            <div class="scenes-grid">
-              <div class="scene-card">
-                <div class="scene-step">0~3초 (훅)</div>
-                <input class="scene-input" id="scene1" value="탑뷰 컵 붓기 + 빗소리 컷" />
+            <div class="cut-grid">
+              <div class="cut-box">
+                <div class="cut-label">0~3초 (훅)</div>
+                <input class="cut-input" id="outCut1" value="탑뷰 컵 붓기 + 빗소리 컷" />
               </div>
-              <div class="scene-card">
-                <div class="scene-step">3~7초 (본문)</div>
-                <input class="scene-input" id="scene2" value="라떼 층·질감 클로즈업" />
+              <div class="cut-box">
+                <div class="cut-label">3~7초 (본문)</div>
+                <input class="cut-input" id="outCut2" value="라떼 층·질감 클로즈업" />
               </div>
-              <div class="scene-card">
-                <div class="scene-step">7~10초 (CTA)</div>
-                <input class="scene-input" id="scene3" value="1+1 혜택 시간·위치 자막" />
+              <div class="cut-box">
+                <div class="cut-label">7~10초 (CTA)</div>
+                <input class="cut-input" id="outCut3" value="1+1 혜택 시간·위치 자막" />
               </div>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">본문 카피 (직접 수정 가능)</label>
-              <textarea class="textarea" id="resultBody">비 오는 날엔 따뜻한 수제 라떼 한 잔이죠! 오늘 매장 방문 시 수제 라떼 1+1 혜택을 드립니다.</textarea>
+            <div class="field">
+              <label class="field-label">본문 카피 (직접 수정 가능)</label>
+              <textarea class="control control-area" id="outBody">비 오는 날엔 따뜻한 수제 라떼 한 잔이죠! 오늘 매장 방문 시 수제 라떼 1+1 혜택을 드립니다.</textarea>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">추천 해시태그</label>
-              <input class="input" id="resultHashtags" style="color:#db2777; font-weight:600;" value="#숏폼추천 #비오는날카페 #수제라떼1플러스1 #동네핫플" />
+            <div class="field">
+              <label class="field-label">추천 해시태그</label>
+              <input class="control" id="outTags" style="color:#db2777; font-weight:600;" value="#숏폼추천 #비오는날카페 #수제라떼1플러스1 #동네핫플" />
             </div>
 
-            <div class="studio-actions">
-              <button class="btn-outline" style="padding:12px;" onclick="copyGeneratedText()">텍스트 전체 복사</button>
-              <button class="btn-pink" style="padding:12px;" onclick="saveContentToSupabase()">DB 저장 및 일정 예약</button>
+            <div class="action-pair">
+              <button type="button" class="btn-ghost" style="justify-content:center; padding:12px;" onclick="copyAllCopy()">텍스트 전체 복사</button>
+              <button type="button" class="btn-main" style="padding:12px;" onclick="saveContent()">DB 저장 및 일정 예약</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. AR 3x3 촬영 뷰어 -->
-      <section id="tab-ar" class="tab-panel">
-        <div class="ar-layout">
-          <div class="phone-frame">
-            <video id="cameraVideo" autoplay playsinline muted></video>
-            <div class="ar-placeholder" id="arPlaceholder">
+      <!-- 3. AR 3x3 뷰어 -->
+      <section id="panel-ar" class="panel">
+        <div class="ar-grid">
+          <div class="viewfinder">
+            <video id="arVideo" autoplay playsinline muted></video>
+            <div class="ar-empty" id="arEmpty">
               <div style="font-size:34px; margin-bottom:10px;">📷</div>
               <div style="font-weight:700; font-size:15px; margin-bottom:6px;">AR 3x3 숏폼 촬영 가이드</div>
               <div style="font-size:12px; color:#d6d3d1; line-height:1.5;">
-                '실제 카메라 켜기'를 누르면<br/>3x3 황금비율 그리드와 자막 안전영역이<br/>실시간 화면 위에 겹쳐집니다.
+                '실제 카메라 켜기'를 누르면<br/>3x3 황금비율 격자와 자막 안전영역이<br/>실시간 영상 위에 표시됩니다.
               </div>
             </div>
 
-            <div class="grid-3x3" id="gridOverlay">
-              <div class="grid-cell"></div>
-              <div class="grid-cell"></div>
-              <div class="grid-cell"></div>
-              <div class="grid-cell"></div>
-              <div class="grid-cell center"></div>
-              <div class="grid-cell"></div>
-              <div class="grid-cell"></div>
-              <div class="grid-cell"></div>
-              <div class="grid-cell"></div>
+            <div class="grid-overlay">
+              <div class="cell-box"></div>
+              <div class="cell-box"></div>
+              <div class="cell-box"></div>
+              <div class="cell-box"></div>
+              <div class="cell-box focus-cell"></div>
+              <div class="cell-box"></div>
+              <div class="cell-box"></div>
+              <div class="cell-box"></div>
+              <div class="cell-box"></div>
             </div>
 
-            <div class="safe-zone-overlay" id="safeZoneOverlay">
-              <div class="safe-right">좋아요·댓글 UI 영역</div>
-              <div class="safe-bottom">릴스/쇼츠 하단 캡션 안전영역</div>
+            <div class="safe-layer" id="safeLayer">
+              <div class="safe-side-bar">좋아요·댓글 UI 영역</div>
+              <div class="safe-bottom-bar">릴스/쇼츠 하단 캡션 안전영역</div>
             </div>
 
-            <div class="ar-hud-top">
-              <span class="hud-pill" id="arSceneTag">CUT 1 · 0~3초 훅</span>
-              <span class="hud-pill">9:16 세로형</span>
+            <div class="ar-top-hud">
+              <span class="hud-tag" id="arCutTag">CUT 1 · 0~3초 훅</span>
+              <span class="hud-tag">9:16 세로형</span>
             </div>
           </div>
 
           <div class="card">
-            <div class="section-header">
+            <div class="card-head">
               <div>
-                <div class="section-title">실시간 AR 3x3 촬영 가이드</div>
-                <div class="section-sub">스마트폰 후면/전면 카메라로 핑크 중앙 격자에 맞춰 촬영하세요.</div>
+                <div class="card-title">실시간 AR 3x3 촬영 가이드</div>
+                <div class="card-sub">중앙 핑크 박스에 피사체를 맞추고 3초 훅을 안정적으로 찍어보세요.</div>
               </div>
             </div>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
-              <button class="btn-pink" id="btnStartCamera" onclick="startCamera()">실제 카메라 켜기</button>
-              <button class="btn-outline" onclick="stopCamera()">카메라 끄기</button>
-              <button class="btn-outline" onclick="toggleSafeZone()">안전영역 표시/숨김</button>
-              <button class="btn-outline" onclick="captureArSnapshot()">스냅샷 저장</button>
+              <button type="button" class="btn-main" onclick="openCamera()">실제 카메라 켜기</button>
+              <button type="button" class="btn-ghost" onclick="closeCamera()">카메라 끄기</button>
+              <button type="button" class="btn-ghost" onclick="toggleSafeLayer()">안전영역 표시/숨김</button>
+              <button type="button" class="btn-ghost" onclick="saveSnapshot()">스냅샷 저장</button>
             </div>
 
-            <div class="form-group">
-              <label class="form-label">스튜디오 콘티 연동 컷 선택</label>
-              <div class="chip-group">
-                <button class="choice-chip active" onclick="setArCut(this, 'CUT 1 · 0~3초 훅', document.getElementById('scene1').value)">1컷 (0~3초 훅)</button>
-                <button class="choice-chip" onclick="setArCut(this, 'CUT 2 · 3~7초 본문', document.getElementById('scene2').value)">2컷 (3~7초 본문)</button>
-                <button class="choice-chip" onclick="setArCut(this, 'CUT 3 · 7~10초 CTA', document.getElementById('scene3').value)">3컷 (7~10초 CTA)</button>
+            <div class="field">
+              <label class="field-label">스튜디오 콘티 연동 컷 선택</label>
+              <div class="tag-row">
+                <button type="button" class="tag-btn active" onclick="pickCut(this, 'CUT 1 · 0~3초 훅', document.getElementById('outCut1').value)">1컷 (0~3초 훅)</button>
+                <button type="button" class="tag-btn" onclick="pickCut(this, 'CUT 2 · 3~7초 본문', document.getElementById('outCut2').value)">2컷 (3~7초 본문)</button>
+                <button type="button" class="tag-btn" onclick="pickCut(this, 'CUT 3 · 7~10초 CTA', document.getElementById('outCut3').value)">3컷 (7~10초 CTA)</button>
               </div>
             </div>
 
             <div style="background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:14px; padding:15px;">
               <div style="font-weight:800; font-size:13px; color:#be185d; margin-bottom:6px;">현재 촬영 지시 프롬프트</div>
-              <p id="arCoachingText" style="font-size:13.5px; line-height:1.6;">
+              <p id="arGuideText" style="font-size:13.5px; line-height:1.6;">
                 중앙 핑크 격자 칸 안에 음료 또는 메인 메뉴를 배치하고, 위에서 아래로 45도 각도로 천천히 다가오며 3초간 촬영하세요.
               </p>
             </div>
-            <canvas id="snapshotCanvas" style="display:none;"></canvas>
+            <canvas id="arCanvas" style="display:none;"></canvas>
           </div>
         </div>
       </section>
 
-      <!-- 4. 마케팅 캘린더 -->
-      <section id="tab-calendar" class="tab-panel">
+      <!-- 4. 캘린더 -->
+      <section id="panel-calendar" class="panel">
         <div class="card">
-          <div class="section-header">
+          <div class="card-head">
             <div>
-              <div class="section-title">예약 및 발행 마케팅 캘린더</div>
-              <div class="section-sub">예정일 순으로 정렬된 숏폼 마케팅 일정입니다.</div>
+              <div class="card-title">예약 및 발행 마케팅 캘린더</div>
+              <div class="card-sub">예정일 순으로 정렬된 콘텐츠 목록입니다.</div>
             </div>
-            <button class="btn-pink" onclick="switchTab('studio', '숏폼 콘티 · 카피 스튜디오')">+ 새 일정</button>
+            <button type="button" class="btn-main" onclick="changeTab('studio', '숏폼 콘티 · 카피 스튜디오')">+ 새 일정</button>
           </div>
-          <div class="content-list" id="calendarContentList"></div>
+          <div class="item-list" id="calendarList"></div>
         </div>
       </section>
 
-      <!-- 5. AI 고객 리뷰 답글 -->
-      <section id="tab-reviews" class="tab-panel">
+      <!-- 5. 리뷰 -->
+      <section id="panel-reviews" class="panel">
         <div class="card">
-          <div class="section-header">
+          <div class="card-head">
             <div>
-              <div class="section-title">AI 고객 리뷰 자동 답글 관리</div>
-              <div class="section-sub">리뷰 내용에 맞춰 AI 답글 초안을 만들고 DB에 저장합니다.</div>
+              <div class="card-title">AI 고객 리뷰 자동 답글 관리</div>
+              <div class="card-sub">고객 후기 내용을 바탕으로 답글 초안을 만들고 DB에 저장합니다.</div>
             </div>
           </div>
-          <div id="reviewListContainer"></div>
+          <div id="reviewList"></div>
         </div>
       </section>
-
     </main>
   </div>
 
-  <!-- 스마트폰 하단 고정 탭바 -->
-  <nav class="mobile-bottom-nav" aria-label="모바일 메뉴">
-    <button class="mobile-nav-btn active" data-tab="overview" onclick="switchTab('overview', '대시보드 개요')">
-      <span class="mobile-nav-icon">📊</span>
+  <nav class="bottom-bar" aria-label="모바일 메뉴">
+    <button type="button" class="bottom-btn active" data-tab="overview" onclick="changeTab('overview', '대시보드 개요')">
+      <span>📊</span>
       <span>개요</span>
     </button>
-    <button class="mobile-nav-btn" data-tab="studio" onclick="switchTab('studio', '숏폼 콘티 · 카피 스튜디오')">
-      <span class="mobile-nav-icon">🪄</span>
+    <button type="button" class="bottom-btn" data-tab="studio" onclick="changeTab('studio', '숏폼 콘티 · 카피 스튜디오')">
+      <span>🪄</span>
       <span>스튜디오</span>
     </button>
-    <button class="mobile-nav-btn" data-tab="ar" onclick="switchTab('ar', 'AR 3x3 촬영 뷰어')">
-      <span class="mobile-nav-icon">📷</span>
+    <button type="button" class="bottom-btn" data-tab="ar" onclick="changeTab('ar', 'AR 3x3 촬영 뷰어')">
+      <span>📷</span>
       <span>AR 3x3</span>
     </button>
-    <button class="mobile-nav-btn" data-tab="calendar" onclick="switchTab('calendar', '마케팅 캘린더')">
-      <span class="mobile-nav-icon">🗓️</span>
+    <button type="button" class="bottom-btn" data-tab="calendar" onclick="changeTab('calendar', '마케팅 캘린더')">
+      <span>🗓️</span>
       <span>캘린더</span>
     </button>
-    <button class="mobile-nav-btn" data-tab="reviews" onclick="switchTab('reviews', 'AI 고객 리뷰 답글')">
-      <span class="mobile-nav-icon">💬</span>
+    <button type="button" class="bottom-btn" data-tab="reviews" onclick="changeTab('reviews', 'AI 고객 리뷰 답글')">
+      <span>💬</span>
       <span>리뷰</span>
     </button>
   </nav>
 
-  <!-- Gemini API 키 설정 모달 -->
-  <div class="modal-backdrop" id="apiModal">
-    <div class="modal-box">
+  <div class="modal-bg" id="keyModal" onclick="if (event.target === this) closeKeyModal()">
+    <div class="modal-panel">
       <div style="font-size:17px; font-weight:800; margin-bottom:8px;">Gemini AI 실시간 엔진 설정</div>
       <p style="font-size:13px; color:var(--text-muted); line-height:1.55; margin-bottom:16px;">
-        Gemini API 키(<code>AIza...</code>)를 입력하면 실시간 생성형 AI로 콘티와 리뷰 답글을 만듭니다. 비워두어도 스마트 Rule-LLM 엔진으로 바로 작동합니다.
+        Gemini API 키(<code>AIza...</code>)를 입력하면 실시간 AI로 콘티와 리뷰 답글을 생성합니다. 비워두어도 스마트 Rule-LLM 엔진으로 바로 작동합니다.
       </p>
-      <div class="form-group">
-        <label class="form-label">Gemini API Key (선택)</label>
-        <input type="password" class="input" id="geminiKeyInput" placeholder="AIzaSy..." />
+      <div class="field">
+        <label class="field-label">Gemini API Key (선택)</label>
+        <input type="password" class="control" id="inputGeminiKey" placeholder="AIzaSy..." />
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <button class="btn-outline" onclick="clearGeminiKey()">키 삭제</button>
-        <button class="btn-outline" onclick="closeApiModal()">닫기</button>
-        <button class="btn-pink" onclick="saveGeminiKey()">저장하기</button>
+        <button type="button" class="btn-ghost" onclick="removeKey()">키 삭제</button>
+        <button type="button" class="btn-ghost" onclick="closeKeyModal()">닫기</button>
+        <button type="button" class="btn-main" onclick="saveKey()">저장하기</button>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast-msg" id="toastBox"></div>
 
   <script>
     // =========================================================
     // 1. Supabase 설정 (본인 shortform-on 프로젝트 값으로 교체)
     // =========================================================
-    const SUPABASE_URL = 'https://kzembcmghyyyooytekfj.supabase.co/rest/v1/';
-    const SUPABASE_ANON_KEY = 'sb_publishable_BbbliWYbhCV8VlpuCSRMQw_kFQB791Q
-';
+    const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
-    let supabaseClient = null;
+    let db = null;
     try {
       if (SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_PROJECT_ID')) {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
       }
     } catch (e) {
-      console.warn('Supabase 초기화 대기:', e);
+      console.warn('Supabase 연결 대기:', e);
     }
 
-    const state = {
+    const appState = {
       channel: '인스타그램 릴스',
       tone: '감성·비주얼 중심',
       contents: [],
       reviews: [],
       stream: null,
-      showSafeZone: true
+      safeVisible: true
     };
 
-    const fallbackData = {
+    const sampleFallback = {
       contents: [
         {
           id: 1,
@@ -1206,9 +1168,8 @@
           title: "[카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티",
           body: '비 오는 날엔 따뜻한 수제 라떼 한 잔이죠! 오늘 매장 방문 시 수제 라떼 1+1 혜택을 드립니다.',
           hashtags: '#숏폼추천 #비오는날카페 #수제라떼1플러스1',
-          scheduled_date: '2026-11-28',
-          status: '예약됨',
-          scenes: ['탑뷰 컵 붓기 + 빗소리 컷', '라떼 층·질감 클로즈업', '1+1 혜택 시간·위치 자막']
+          scheduled_date: '2026-12-05',
+          status: '예약됨'
         }
       ],
       reviews: [
@@ -1224,117 +1185,101 @@
       ]
     };
 
-    // =========================================================
-    // 2. 초기 로드 & 탭 전환
-    // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
-      updateAiEngineBadge();
-      loadAllFromSupabase();
+      refreshAiBadge();
+      fetchAllData();
     });
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
+    function notify(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
     }
 
-    function switchTab(tabKey, label) {
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabKey);
-      });
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabKey);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === 'tab-' + tabKey);
-      });
-      document.getElementById('headerBreadcrumb').textContent = label;
+    function changeTab(tabName, label) {
+      document.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.bottom-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+      document.getElementById('topPageTitle').textContent = label;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function syncCategoryBadge() {
-      const cat = document.getElementById('studioCategory').value;
-      document.getElementById('headerCategoryPill').textContent = cat;
+    function syncCategory() {
+      document.getElementById('topCategoryPill').textContent = document.getElementById('inputCategory').value;
     }
 
-    function selectChannel(btn) {
-      document.querySelectorAll('#channelChips .choice-chip').forEach(c => c.classList.remove('active'));
+    function pickChannel(btn) {
+      document.querySelectorAll('#channelGroup .tag-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      state.channel = btn.dataset.val;
-      document.getElementById('previewChannelPill').textContent = state.channel + '용';
+      appState.channel = btn.dataset.val;
+      document.getElementById('previewChannelBadge').textContent = appState.channel + '용';
     }
 
-    function selectTone(btn) {
-      document.querySelectorAll('#toneChips .choice-chip').forEach(c => c.classList.remove('active'));
+    function pickTone(btn) {
+      document.querySelectorAll('#toneGroup .tag-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      state.tone = btn.dataset.val;
+      appState.tone = btn.dataset.val;
     }
 
-    function applyTodayMission() {
-      switchTab('studio', '숏폼 콘티 · 카피 스튜디오');
-      document.getElementById('studioCategory').value = '카페·디저트';
-      document.getElementById('studioKeyword').value = '비 오는 날 수제 라떼 1+1';
-      syncCategoryBadge();
-      generateScriptWithAI();
+    function runTodayMission() {
+      changeTab('studio', '숏폼 콘티 · 카피 스튜디오');
+      document.getElementById('inputCategory').value = '카페·디저트';
+      document.getElementById('inputKeyword').value = '비 오는 날 수제 라떼 1+1';
+      syncCategory();
+      makeShortformCopy();
     }
 
     // =========================================================
-    // 3. Gemini AI API 설정 및 호출
+    // 2. Gemini AI 연동 & 스마트 백업 엔진
     // =========================================================
-    function getGeminiKey() {
-      return localStorage.getItem('shortform_gemini_key') || '';
+    function readKey() {
+      return localStorage.getItem('shortform_on_gemini_key') || '';
     }
 
-    function updateAiEngineBadge() {
-      const hasKey = Boolean(getGeminiKey());
-      const chip = document.getElementById('aiEngineStatus');
-      const text = document.getElementById('aiEngineText');
-      if (hasKey) {
-        chip.classList.add('connected');
-        text.textContent = 'Gemini AI';
-      } else {
-        chip.classList.remove('connected');
-        text.textContent = '스마트 Rule-LLM';
-      }
+    function refreshAiBadge() {
+      const active = Boolean(readKey());
+      const chip = document.getElementById('aiChip');
+      const txt = document.getElementById('aiChipText');
+      chip.classList.toggle('active-chip', active);
+      txt.textContent = active ? 'Gemini AI' : '스마트 Rule-LLM';
     }
 
-    function openApiModal() {
-      document.getElementById('geminiKeyInput').value = getGeminiKey();
-      document.getElementById('apiModal').classList.add('open');
+    function openKeyModal() {
+      document.getElementById('inputGeminiKey').value = readKey();
+      document.getElementById('keyModal').classList.add('open');
     }
 
-    function closeApiModal() {
-      document.getElementById('apiModal').classList.remove('open');
+    function closeKeyModal() {
+      document.getElementById('keyModal').classList.remove('open');
     }
 
-    function saveGeminiKey() {
-      const val = document.getElementById('geminiKeyInput').value.trim();
+    function saveKey() {
+      const val = document.getElementById('inputGeminiKey').value.trim();
       if (!val) {
-        showToast('API 키를 입력해 주세요.');
+        notify('API 키를 입력해 주세요.');
         return;
       }
-      localStorage.setItem('shortform_gemini_key', val);
-      updateAiEngineBadge();
-      closeApiModal();
-      showToast('Gemini AI API 키가 저장되었습니다.');
+      localStorage.setItem('shortform_on_gemini_key', val);
+      refreshAiBadge();
+      closeKeyModal();
+      notify('Gemini API 키가 저장되었습니다.');
     }
 
-    function clearGeminiKey() {
-      localStorage.removeItem('shortform_gemini_key');
-      document.getElementById('geminiKeyInput').value = '';
-      updateAiEngineBadge();
-      closeApiModal();
-      showToast('스마트 Rule-LLM 모드로 전환되었습니다.');
+    function removeKey() {
+      localStorage.removeItem('shortform_on_gemini_key');
+      document.getElementById('inputGeminiKey').value = '';
+      refreshAiBadge();
+      closeKeyModal();
+      notify('스마트 Rule-LLM 모드로 전환되었습니다.');
     }
 
-    async function callGeminiAPI(promptText) {
-      const apiKey = getGeminiKey();
-      if (!apiKey) return null;
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
+    async function askGemini(promptText) {
+      const key = readKey();
+      if (!key) return null;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1342,408 +1287,385 @@
           generationConfig: { temperature: 0.85 }
         })
       });
-
-      if (!res.ok) {
-        throw new Error('Gemini API 호출 오류 (' + res.status + ')');
-      }
-      const json = await res.json();
-      return json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (!res.ok) throw new Error('Gemini API 응답 오류 (' + res.status + ')');
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     }
 
-    async function generateScriptWithAI() {
-      const btn = document.getElementById('btnGenerateAI');
-      const category = document.getElementById('studioCategory').value;
-      const keyword = document.getElementById('studioKeyword').value.trim() || '신메뉴 오픈 이벤트';
-      const channel = state.channel;
-      const tone = state.tone;
+    async function makeShortformCopy() {
+      const btn = document.getElementById('btnMakeCopy');
+      const category = document.getElementById('inputCategory').value;
+      const keyword = document.getElementById('inputKeyword').value.trim() || '매장 특선 메뉴';
+      const channel = appState.channel;
+      const tone = appState.tone;
 
       btn.disabled = true;
-      btn.textContent = '✨ AI가 콘티와 카피를 생성 중...';
+      btn.textContent = '✨ 콘티와 문구를 생성 중...';
 
       try {
-        if (getGeminiKey()) {
-          const prompt = `당신은 소상공인 숏폼 마케팅 전문 PD입니다.
-아래 조건에 맞춰 10초 세로형 숏폼 콘티와 캡션을 반드시 JSON 형식으로만 출력하세요. 마크다운 백틱 없이 순수 JSON만 반환하세요.
-- 업종: ${category}
-- 채널: ${channel}
-- 톤앤매너: ${tone}
-- 핵심 키워드: ${keyword}
+        if (readKey()) {
+          const prompt = `당신은 소상공인 숏폼 마케팅 PD입니다. 아래 조건으로 10초 숏폼 콘티와 캡션을 순수 JSON으로만 답하세요. 코드블록 없이 JSON만 출력하세요.
+업종: ${category}
+채널: ${channel}
+톤앤매너: ${tone}
+키워드: ${keyword}
 
-JSON 스키마:
+형식:
 {
   "title": "[${category}] '${keyword}' 10초 숏폼 콘티",
-  "scene1": "0~3초 훅 촬영 지시 (18자 이내)",
-  "scene2": "3~7초 본문 촬영 지시 (18자 이내)",
-  "scene3": "7~10초 행동유도 CTA 지시 (18자 이내)",
-  "body": "채널 특성에 맞는 매력적인 본문 카피 2~3문장",
-  "hashtags": "#태그1 #태그2 #태그3 #태그4"
+  "cut1": "0~3초 훅 촬영 지시",
+  "cut2": "3~7초 본문 촬영 지시",
+  "cut3": "7~10초 CTA 촬영 지시",
+  "body": "매력적인 본문 카피 2~3문장",
+  "hashtags": "#해시태그1 #해시태그2 #해시태그3 #해시태그4"
 }`;
-          const raw = await callGeminiAPI(prompt);
-          const cleaned = raw.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(cleaned);
-
-          document.getElementById('resultTitle').value = parsed.title;
-          document.getElementById('scene1').value = parsed.scene1;
-          document.getElementById('scene2').value = parsed.scene2;
-          document.getElementById('scene3').value = parsed.scene3;
-          document.getElementById('resultBody').value = parsed.body;
-          document.getElementById('resultHashtags').value = parsed.hashtags;
-          showToast('Gemini AI가 숏폼 콘티를 생성했습니다!');
+          const raw = await askGemini(prompt);
+          const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
+          document.getElementById('outTitle').value = parsed.title;
+          document.getElementById('outCut1').value = parsed.cut1;
+          document.getElementById('outCut2').value = parsed.cut2;
+          document.getElementById('outCut3').value = parsed.cut3;
+          document.getElementById('outBody').value = parsed.body;
+          document.getElementById('outTags').value = parsed.hashtags;
+          notify('Gemini AI 콘티가 생성되었습니다!');
         } else {
-          const templates = {
+          const presets = {
             '감성·비주얼 중심': {
-              s1: `${keyword} 클로즈업 + 자연광 컷`,
-              s2: `디테일 질감·만드는 과정 슬로우 컷`,
-              s3: `매장 무드와 위치·영업시간 자막`,
+              c1: `${keyword} 클로즈업 + 자연광 컷`,
+              c2: `디테일 질감·만드는 과정 슬로우 컷`,
+              c3: `매장 무드와 위치·영업시간 자막`,
               body: `잠깐 멈춰서 보고 싶어지는 순간, '${keyword}' 준비했습니다. 오늘도 정성껏 담아낸 공간에서 기분 좋은 하루를 만나보세요.`
             },
             '할인·혜택 임팩트': {
-              s1: `혜택 문구 줌인 + 시선강탈 3초 훅`,
-              s2: `${keyword} 실제 구성 한눈에 보기`,
-              s3: `오늘 마감 임박 · 방문 혜택 안내 자막`,
-              body: `놓치면 아쉬운 오늘의 혜택! '${keyword}' 이벤트를 지금 바로 만나보세요. 저장해 두셨다가 매장 방문 시 꼭 챙겨가세요!`
+              c1: `혜택 문구 줌인 + 시선강탈 3초 훅`,
+              c2: `${keyword} 실제 구성 한눈에 보기`,
+              c3: `오늘 마감 임박 · 방문 혜택 안내 자막`,
+              body: `놓치면 아쉬운 오늘의 혜택! '${keyword}' 이벤트를 지금 바로 만나보세요. 저장해 두셨다가 방문 시 꼭 챙겨가세요!`
             },
             '사장님 진정성 스토리': {
-              s1: `아침 오픈 준비하는 손길 3초 컷`,
-              s2: `${keyword} 재료·과정 진심 담은 컷`,
-              s3: `단골 인사 + 매장 찾아오는 길 자막`,
+              c1: `아침 오픈 준비하는 손길 3초 컷`,
+              c2: `${keyword} 재료·과정 진심 담은 컷`,
+              c3: `단골 인사 + 매장 찾아오는 길 자막`,
               body: `매일 아침 같은 마음으로 준비합니다. 손님분들께 가장 맛있는 순간을 전해드리고 싶어 '${keyword}'를 정성껏 준비했어요.`
             }
           };
-          const chosen = templates[tone] || templates['감성·비주얼 중심'];
-          const cleanTag = keyword.replace(/[^가-힣a-zA-Z0-9]/g, '');
-          document.getElementById('resultTitle').value = `[${category}] '${keyword}' 10초 숏폼 콘티`;
-          document.getElementById('scene1').value = chosen.s1;
-          document.getElementById('scene2').value = chosen.s2;
-          document.getElementById('scene3').value = chosen.s3;
-          document.getElementById('resultBody').value = chosen.body;
-          document.getElementById('resultHashtags').value = `#${category.replace('·', '')} #${cleanTag} #${channel.replace(/\s/g, '')} #동네추천`;
-          showToast('스마트 Rule-LLM 콘티가 생성되었습니다!');
+          const pick = presets[tone] || presets['감성·비주얼 중심'];
+          const clean = keyword.replace(/[^가-힣a-zA-Z0-9]/g, '');
+          document.getElementById('outTitle').value = `[${category}] '${keyword}' 10초 숏폼 콘티`;
+          document.getElementById('outCut1').value = pick.c1;
+          document.getElementById('outCut2').value = pick.c2;
+          document.getElementById('outCut3').value = pick.c3;
+          document.getElementById('outBody').value = pick.body;
+          document.getElementById('outTags').value = `#${category.replace('·', '')} #${clean} #${channel.replace(/\s/g, '')} #동네추천`;
+          notify('스마트 Rule-LLM 콘티가 생성되었습니다!');
         }
       } catch (err) {
         console.error(err);
-        showToast('AI 생성 중 오류가 발생해 기본 템플릿을 적용했습니다.');
+        notify('생성 중 오류가 발생해 기본 구성을 유지했습니다.');
       } finally {
         btn.disabled = false;
         btn.textContent = '🪄 AI 숏폼 콘티 & 문구 생성하기';
       }
     }
 
-    function copyGeneratedText() {
-      const fullText = [
-        document.getElementById('resultTitle').value,
-        `[콘티] 1) ${document.getElementById('scene1').value} / 2) ${document.getElementById('scene2').value} / 3) ${document.getElementById('scene3').value}`,
-        document.getElementById('resultBody').value,
-        document.getElementById('resultHashtags').value
+    function copyAllCopy() {
+      const text = [
+        document.getElementById('outTitle').value,
+        `[콘티] 1) ${document.getElementById('outCut1').value} / 2) ${document.getElementById('outCut2').value} / 3) ${document.getElementById('outCut3').value}`,
+        document.getElementById('outBody').value,
+        document.getElementById('outTags').value
       ].join('\n');
-      navigator.clipboard?.writeText(fullText);
-      showToast('콘티와 본문 카피가 복사되었습니다.');
+      navigator.clipboard?.writeText(text);
+      notify('콘티와 카피가 복사되었습니다.');
     }
 
     // =========================================================
-    // 4. Supabase CRUD
+    // 3. Supabase 데이터 CRUD
     // =========================================================
-    async function loadAllFromSupabase() {
-      const chip = document.getElementById('dbStatusChip');
-      const text = document.getElementById('dbStatusText');
+    async function fetchAllData() {
+      const chip = document.getElementById('dbChip');
+      const txt = document.getElementById('dbChipText');
 
-      if (!supabaseClient) {
-        chip.classList.remove('connected');
-        text.textContent = '데모 모드';
-        state.contents = [...fallbackData.contents];
-        state.reviews = [...fallbackData.reviews];
-        renderAll();
+      if (!db) {
+        chip.classList.remove('active-chip');
+        txt.textContent = '데모 모드';
+        appState.contents = [...sampleFallback.contents];
+        appState.reviews = [...sampleFallback.reviews];
+        renderDashboard();
         return;
       }
 
       const [{ data: cData, error: cErr }, { data: rData, error: rErr }] = await Promise.all([
-        supabaseClient.from('contents').select('*').order('id', { ascending: false }),
-        supabaseClient.from('reviews').select('*').order('id', { ascending: true })
+        db.from('contents').select('*').order('id', { ascending: false }),
+        db.from('reviews').select('*').order('id', { ascending: true })
       ]);
 
       if (cErr || rErr) {
-        chip.classList.remove('connected');
-        text.textContent = 'DB 권한 확인';
-        showToast('DB 오류: ' + (cErr || rErr).message);
-        state.contents = [...fallbackData.contents];
-        state.reviews = [...fallbackData.reviews];
+        chip.classList.remove('active-chip');
+        txt.textContent = 'DB 연결 확인';
+        notify('DB 조회 오류: ' + (cErr || rErr).message);
+        appState.contents = [...sampleFallback.contents];
+        appState.reviews = [...sampleFallback.reviews];
       } else {
-        chip.classList.add('connected');
-        text.textContent = 'DB 연동됨';
-        state.contents = cData || [];
-        state.reviews = rData || [];
+        chip.classList.add('active-chip');
+        txt.textContent = 'DB 연동됨';
+        appState.contents = cData || [];
+        appState.reviews = rData || [];
       }
-      renderAll();
+      renderDashboard();
     }
 
-    async function saveContentToSupabase() {
+    async function saveContent() {
       const payload = {
-        channel: state.channel,
-        category: document.getElementById('studioCategory').value,
-        title: document.getElementById('resultTitle').value.trim(),
-        body: document.getElementById('resultBody').value.trim(),
-        hashtags: document.getElementById('resultHashtags').value.trim(),
-        scheduled_date: document.getElementById('studioDate').value || '2026-11-28',
+        channel: appState.channel,
+        category: document.getElementById('inputCategory').value,
+        title: document.getElementById('outTitle').value.trim(),
+        body: document.getElementById('outBody').value.trim(),
+        hashtags: document.getElementById('outTags').value.trim(),
+        scheduled_date: document.getElementById('inputDate').value || '2026-12-05',
         status: '예약됨',
         scenes: [
-          document.getElementById('scene1').value,
-          document.getElementById('scene2').value,
-          document.getElementById('scene3').value
+          document.getElementById('outCut1').value,
+          document.getElementById('outCut2').value,
+          document.getElementById('outCut3').value
         ]
       };
 
-      if (!supabaseClient) {
+      if (!db) {
         payload.id = Date.now();
-        state.contents.unshift(payload);
-        renderAll();
-        showToast('목록에 저장되었습니다.');
-        switchTab('overview', '대시보드 개요');
+        appState.contents.unshift(payload);
+        renderDashboard();
+        notify('목록에 저장되었습니다.');
+        changeTab('overview', '대시보드 개요');
         return;
       }
 
-      const { error } = await supabaseClient.from('contents').insert([payload]);
+      const { error } = await db.from('contents').insert([payload]);
       if (error) {
-        showToast('저장 실패: ' + error.message);
+        notify('저장 실패: ' + error.message);
         return;
       }
-      showToast('Supabase DB에 저장되었습니다!');
-      await loadAllFromSupabase();
-      switchTab('overview', '대시보드 개요');
+      notify('Supabase DB에 저장되었습니다!');
+      await fetchAllData();
+      changeTab('overview', '대시보드 개요');
     }
 
-    async function toggleContentStatus(id, currentStatus) {
-      const nextStatus = currentStatus === '예약됨' ? '발행완료' : '예약됨';
-      if (!supabaseClient) {
-        const item = state.contents.find(c => c.id === id);
-        if (item) item.status = nextStatus;
-        renderAll();
+    async function toggleStatus(id, current) {
+      const next = current === '예약됨' ? '발행완료' : '예약됨';
+      if (!db) {
+        const target = appState.contents.find(c => c.id === id);
+        if (target) target.status = next;
+        renderDashboard();
         return;
       }
-      const { error } = await supabaseClient.from('contents').update({ status: nextStatus }).eq('id', id);
+      const { error } = await db.from('contents').update({ status: next }).eq('id', id);
       if (error) {
-        showToast('상태 변경 실패: ' + error.message);
+        notify('상태 변경 실패: ' + error.message);
         return;
       }
-      showToast(`'${nextStatus}' 상태로 변경되었습니다.`);
-      await loadAllFromSupabase();
+      notify(`'${next}' 상태로 변경되었습니다.`);
+      await fetchAllData();
     }
 
-    async function deleteContent(id) {
+    async function removeContent(id) {
       if (!confirm('이 콘텐츠를 삭제할까요?')) return;
-      if (!supabaseClient) {
-        state.contents = state.contents.filter(c => c.id !== id);
-        renderAll();
+      if (!db) {
+        appState.contents = appState.contents.filter(c => c.id !== id);
+        renderDashboard();
         return;
       }
-      const { error } = await supabaseClient.from('contents').delete().eq('id', id);
+      const { error } = await db.from('contents').delete().eq('id', id);
       if (error) {
-        showToast('삭제 실패: ' + error.message);
+        notify('삭제 실패: ' + error.message);
         return;
       }
-      showToast('콘텐츠가 삭제되었습니다.');
-      await loadAllFromSupabase();
+      notify('콘텐츠가 삭제되었습니다.');
+      await fetchAllData();
     }
 
-    // =========================================================
-    // 5. 고객 리뷰 AI 답글 생성 & 저장
-    // =========================================================
-    async function generateReviewReply(reviewId) {
-      const review = state.reviews.find(r => r.id === reviewId);
+    async function generateReply(reviewId) {
+      const review = appState.reviews.find(r => r.id === reviewId);
       if (!review) return;
-
-      const inputEl = document.getElementById('reply-input-' + reviewId);
-      inputEl.value = '✨ AI가 고객 리뷰에 맞는 답글을 작성 중입니다...';
+      const box = document.getElementById('reply-box-' + reviewId);
+      box.value = '✨ 맞춤 답글을 생성 중입니다...';
 
       try {
-        if (getGeminiKey()) {
-          const prompt = `소상공인 매장 사장님 입장에서 아래 고객 리뷰에 대한 따뜻하고 정중한 답글을 2문장 이내로 작성하세요.
+        if (readKey()) {
+          const prompt = `소상공인 사장님 관점으로 아래 리뷰에 대한 2문장 이내의 정중한 답글을 작성하세요.
+작성자: ${review.author}
 플랫폼: ${review.platform}
 별점: ${review.rating}
-작성자: ${review.author}
-리뷰 내용: ${review.comment}`;
-          const aiReply = await callGeminiAPI(prompt);
-          inputEl.value = aiReply.trim();
-          showToast('Gemini AI가 맞춤 답글을 생성했습니다.');
+내용: ${review.comment}`;
+          const text = await askGemini(prompt);
+          box.value = text.trim();
+          notify('Gemini AI 답글 초안이 생성되었습니다.');
         } else {
-          const isPositive = (review.rating || '').length >= 4;
-          inputEl.value = isPositive
+          const good = (review.rating || '').length >= 4;
+          box.value = good
             ? `${review.author}님, 소중한 발걸음과 따뜻한 후기 진심으로 감사드립니다! 다음 방문에도 기분 좋은 경험 드릴 수 있도록 정성껏 준비하겠습니다 :)`
-            : `${review.author}님, 이용 중 불편을 드려 죄송합니다. 말씀해 주신 부분은 즉시 개선하여 다음 방문 시 더욱 만족스러운 서비스로 보답하겠습니다.`;
-          showToast('AI 맞춤 답글 초안이 생성되었습니다.');
+            : `${review.author}님, 이용 중 불편을 드려 죄송합니다. 남겨주신 의견 반영해 다음 방문 시 더욱 만족스러운 서비스로 보답하겠습니다.`;
+          notify('AI 답글 초안이 생성되었습니다.');
         }
       } catch (e) {
-        inputEl.value = `${review.author}님, 소중한 리뷰 감사드립니다! 늘 최선을 다하는 매장이 되겠습니다.`;
+        box.value = `${review.author}님, 소중한 리뷰 감사드립니다! 늘 최선을 다하는 매장이 되겠습니다.`;
       }
     }
 
-    async function saveReviewReply(reviewId) {
-      const replyText = document.getElementById('reply-input-' + reviewId).value.trim();
-      if (!replyText) {
-        showToast('답글 내용을 입력해 주세요.');
+    async function saveReply(reviewId) {
+      const text = document.getElementById('reply-box-' + reviewId).value.trim();
+      if (!text) {
+        notify('답글 내용을 입력해 주세요.');
         return;
       }
-      if (!supabaseClient) {
-        const target = state.reviews.find(r => r.id === reviewId);
+      if (!db) {
+        const target = appState.reviews.find(r => r.id === reviewId);
         if (target) {
-          target.reply = replyText;
+          target.reply = text;
           target.answered = true;
         }
-        renderAll();
+        renderDashboard();
         return;
       }
-      const { error } = await supabaseClient
-        .from('reviews')
-        .update({ reply: replyText, answered: true })
-        .eq('id', reviewId);
-
+      const { error } = await db.from('reviews').update({ reply: text, answered: true }).eq('id', reviewId);
       if (error) {
-        showToast('답글 저장 실패: ' + error.message);
+        notify('답글 저장 실패: ' + error.message);
         return;
       }
-      showToast('리뷰 답글이 저장되었습니다!');
-      await loadAllFromSupabase();
+      notify('답글이 저장되었습니다!');
+      await fetchAllData();
     }
 
     // =========================================================
-    // 6. AR 3x3 실제 카메라 제어
+    // 4. AR 3x3 카메라
     // =========================================================
-    async function startCamera() {
+    async function openCamera() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: 'environment' } },
           audio: false
         });
-        state.stream = stream;
-        const video = document.getElementById('cameraVideo');
-        video.srcObject = stream;
-        document.getElementById('arPlaceholder').style.display = 'none';
-        showToast('실시간 카메라와 AR 3x3 가이드가 켜졌습니다.');
+        appState.stream = stream;
+        document.getElementById('arVideo').srcObject = stream;
+        document.getElementById('arEmpty').style.display = 'none';
+        notify('실시간 카메라와 AR 3x3 가이드가 켜졌습니다.');
       } catch (err) {
-        showToast('카메라 권한을 허용해 주세요: ' + err.message);
+        notify('카메라 권한을 확인해 주세요: ' + err.message);
       }
     }
 
-    function stopCamera() {
-      if (state.stream) {
-        state.stream.getTracks().forEach(t => t.stop());
-        state.stream = null;
+    function closeCamera() {
+      if (appState.stream) {
+        appState.stream.getTracks().forEach(t => t.stop());
+        appState.stream = null;
       }
-      document.getElementById('cameraVideo').srcObject = null;
-      document.getElementById('arPlaceholder').style.display = 'flex';
-      showToast('카메라가 종료되었습니다.');
+      document.getElementById('arVideo').srcObject = null;
+      document.getElementById('arEmpty').style.display = 'flex';
+      notify('카메라가 꺼졌습니다.');
     }
 
-    function toggleSafeZone() {
-      state.showSafeZone = !state.showSafeZone;
-      document.getElementById('safeZoneOverlay').style.display = state.showSafeZone ? 'block' : 'none';
+    function toggleSafeLayer() {
+      appState.safeVisible = !appState.safeVisible;
+      document.getElementById('safeLayer').style.display = appState.safeVisible ? 'block' : 'none';
     }
 
-    function setArCut(btn, tag, sceneText) {
-      btn.parentElement.querySelectorAll('.choice-chip').forEach(c => c.classList.remove('active'));
+    function pickCut(btn, tag, sceneText) {
+      btn.parentElement.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('arSceneTag').textContent = tag;
-      document.getElementById('arCoachingText').textContent =
+      document.getElementById('arCutTag').textContent = tag;
+      document.getElementById('arGuideText').textContent =
         `[${sceneText}] 구도입니다. 중앙 핑크 격자 안에 핵심 피사체를 고정하고 3초간 흔들림 없이 촬영하세요.`;
     }
 
-    function captureArSnapshot() {
-      const video = document.getElementById('cameraVideo');
-      if (!state.stream || !video.videoWidth) {
-        showToast('먼저 실제 카메라를 켜주세요.');
+    function saveSnapshot() {
+      const video = document.getElementById('arVideo');
+      if (!appState.stream || !video.videoWidth) {
+        notify('먼저 실제 카메라를 켜주세요.');
         return;
       }
-      const canvas = document.getElementById('snapshotCanvas');
+      const canvas = document.getElementById('arCanvas');
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0);
-      const link = document.createElement('a');
-      link.download = 'shortform-on-ar-cut.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('스냅샷이 저장되었습니다!');
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      const a = document.createElement('a');
+      a.download = 'shortform-on-ar-frame.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      notify('스냅샷이 저장되었습니다!');
     }
 
     // =========================================================
-    // 7. 전체 화면 렌더링
+    // 5. 화면 렌더링
     // =========================================================
-    function renderAll() {
-      const total = state.contents.length;
-      const pending = state.reviews.filter(r => !r.answered).length;
+    function renderDashboard() {
+      const total = appState.contents.length;
+      const pending = appState.reviews.filter(r => !r.answered).length;
+      document.getElementById('kpiTotal').textContent = `${total}건`;
+      document.getElementById('kpiPending').textContent = `${pending}건`;
+      document.getElementById('kpiSaved').textContent = `${Math.max(120, total * 20)}만원`;
 
-      document.getElementById('kpiContentCount').textContent = `${total}건`;
-      document.getElementById('kpiPendingReviews').textContent = `${pending}건`;
-      document.getElementById('kpiSavedCost').textContent = `${Math.max(120, total * 20)}만원`;
-
-      renderContentList('overviewContentList', state.contents);
-
-      const sortedByDate = [...state.contents].sort((a, b) =>
-        (a.scheduled_date || '').localeCompare(b.scheduled_date || '')
-      );
-      renderContentList('calendarContentList', sortedByDate);
-      renderReviews();
+      paintList('overviewList', appState.contents);
+      const sorted = [...appState.contents].sort((a, b) => (a.scheduled_date || '').localeCompare(b.scheduled_date || ''));
+      paintList('calendarList', sorted);
+      paintReviews();
     }
 
-    function renderContentList(containerId, list) {
-      const el = document.getElementById(containerId);
-      if (!list.length) {
-        el.innerHTML = `<div style="text-align:center; padding:32px; color:var(--text-muted); font-size:13px;">등록된 콘텐츠가 없습니다. 스튜디오에서 새 숏폼 콘티를 생성해 보세요!</div>`;
+    function paintList(elId, items) {
+      const el = document.getElementById(elId);
+      if (!items.length) {
+        el.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted); font-size:13px;">등록된 콘텐츠가 없습니다. 스튜디오에서 새 숏폼 콘티를 만들어 보세요.</div>`;
         return;
       }
-
-      el.innerHTML = list.map(item => {
-        const isDone = item.status === '발행완료';
-        const badgeClass = isDone ? 'badge-done' : 'badge-scheduled';
+      el.innerHTML = items.map(item => {
+        const done = item.status === '발행완료';
         return `
-          <div class="content-row">
+          <div class="item-row">
             <div>
-              <div class="meta-line">
-                <span class="channel-tag">${item.channel || '인스타그램 릴스'}</span>
-                <span class="cat-tag">${item.category || '카페·디저트'}</span>
-                <span class="row-title">${item.title}</span>
+              <div class="item-meta">
+                <span class="item-channel">${item.channel || '인스타그램 릴스'}</span>
+                <span class="item-cat">${item.category || '카페·디저트'}</span>
+                <span class="item-title">${item.title}</span>
               </div>
-              <div class="row-body">${item.body}</div>
+              <div class="item-body">${item.body}</div>
             </div>
-            <div class="row-actions">
+            <div class="item-controls">
               <span style="font-size:12px; color:var(--text-muted);">${item.scheduled_date || ''}</span>
-              <button class="badge-status ${badgeClass}" onclick="toggleContentStatus(${item.id}, '${item.status || '예약됨'}')">
+              <button type="button" class="status-pill ${done ? 'pill-done' : 'pill-reserved'}" onclick="toggleStatus(${item.id}, '${item.status || '예약됨'}')">
                 ${item.status || '예약됨'}
               </button>
-              <button class="btn-del" onclick="deleteContent(${item.id})">삭제</button>
+              <button type="button" class="btn-delete" onclick="removeContent(${item.id})">삭제</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderReviews() {
-      const container = document.getElementById('reviewListContainer');
-      if (!state.reviews.length) {
-        container.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted);">수집된 고객 리뷰가 없습니다.</div>`;
+    function paintReviews() {
+      const box = document.getElementById('reviewList');
+      if (!appState.reviews.length) {
+        box.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted);">등록된 고객 리뷰가 없습니다.</div>`;
         return;
       }
-
-      container.innerHTML = state.reviews.map(r => `
-        <div class="review-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+      box.innerHTML = appState.reviews.map(r => `
+        <div class="review-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <strong>${r.author}</strong>
-              <span class="store-pill">${r.platform}</span>
+              <span class="cat-pill">${r.platform}</span>
               <span style="color:#f59e0b; font-size:13px;">${r.rating || '★★★★★'}</span>
             </div>
-            <span class="badge-status ${r.answered ? 'badge-done' : 'badge-scheduled'}">
+            <span class="status-pill ${r.answered ? 'pill-done' : 'pill-reserved'}">
               ${r.answered ? '답글 완료' : '미답변'}
             </span>
           </div>
-          <p style="font-size:13.5px; line-height:1.55; color:var(--text-dark);">${r.comment}</p>
-          <div class="review-reply-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-              <span style="font-size:12px; font-weight:700; color:#be185d;">사장님 답글 (AI 초안 생성 및 수정)</span>
-              <button class="btn-outline" style="padding:5px 10px;" onclick="generateReviewReply(${r.id})">🪄 AI 답글 생성</button>
+          <p style="font-size:13.5px; line-height:1.55;">${r.comment}</p>
+          <div class="reply-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <span style="font-size:12px; font-weight:700; color:#be185d;">사장님 답글 초안</span>
+              <button type="button" class="btn-ghost" style="padding:5px 10px;" onclick="generateReply(${r.id})">🪄 AI 답글 생성</button>
             </div>
-            <textarea class="textarea" id="reply-input-${r.id}" style="min-height:66px; background:#fff;">${r.reply || ''}</textarea>
+            <textarea class="control control-area" id="reply-box-${r.id}" style="min-height:66px; background:#fff;">${r.reply || ''}</textarea>
             <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-              <button class="btn-pink" style="padding:8px 14px; font-size:12px;" onclick="saveReviewReply(${r.id})">DB에 답글 저장</button>
+              <button type="button" class="btn-main" style="padding:8px 14px; font-size:12px;" onclick="saveReply(${r.id})">DB에 답글 저장</button>
             </div>
           </div>
         </div>
