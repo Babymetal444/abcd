@@ -42,7 +42,6 @@
       flex-direction: column;
     }
 
-    /* 상단 헤더 */
     .topbar {
       min-height: 64px;
       padding: 10px 24px;
@@ -205,7 +204,6 @@
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
     }
 
-    /* 무료 체험 배너 */
     .trial-banner {
       display: none;
       background: linear-gradient(90deg, #fdf2f8 0%, #fff3eb 100%);
@@ -223,7 +221,6 @@
       display: flex;
     }
 
-    /* 레이아웃 */
     .shell {
       display: flex;
       flex: 1;
@@ -313,7 +310,6 @@
       display: block;
     }
 
-    /* KPI 카드 */
     .kpi-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -375,7 +371,6 @@
       gap: 18px;
     }
 
-    /* 콘텐츠 리스트 */
     .item-list {
       display: flex;
       flex-direction: column;
@@ -472,7 +467,6 @@
       background: #fff1f2;
     }
 
-    /* 폼 & 스튜디오 */
     .field {
       margin-bottom: 14px;
     }
@@ -561,7 +555,6 @@
       color: var(--text-dark);
     }
 
-    /* 훅 점수 바 */
     .hook-meter {
       background: var(--bg-soft);
       border: 1px solid var(--border-soft);
@@ -585,7 +578,6 @@
       transition: width 0.35s ease;
     }
 
-    /* BGM 추천 & 플레이어 카드 */
     .bgm-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -647,7 +639,6 @@
       margin-top: 14px;
     }
 
-    /* AR 3x3 쇼츠 촬영 스튜디오 */
     .ar-grid {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -673,6 +664,10 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    #arVideo.mirrored {
+      transform: scaleX(-1);
     }
 
     .ar-empty {
@@ -794,7 +789,6 @@
       pointer-events: none;
     }
 
-    /* 리뷰 */
     .review-item {
       border: 1px solid var(--border-soft);
       border-radius: 16px;
@@ -811,7 +805,6 @@
       padding: 12px;
     }
 
-    /* 모바일 UI */
     .mobile-mission {
       display: none;
       margin-bottom: 16px;
@@ -821,7 +814,6 @@
       display: none;
     }
 
-    /* 모달 & 토스트 */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -934,7 +926,6 @@
   </style>
 </head>
 <body>
-  <!-- 상단 헤더 -->
   <header class="topbar">
     <div class="brand-left">
       <div class="brand-badge">숏</div>
@@ -957,14 +948,12 @@
     </div>
   </header>
 
-  <!-- 무료 체험 안내 배너 -->
   <div class="trial-banner" id="trialBanner">
     <span>✨ <strong>무료 체험 모드</strong>로 접속하셨습니다! 모든 AI 콘티·BGM 추천·AR 쇼츠 촬영 기능을 자유롭게 테스트해 보세요.</span>
     <button type="button" class="btn-ghost" style="padding:4px 10px;" id="btnCloseTrial">닫기</button>
   </div>
 
   <div class="shell">
-    <!-- 좌측 사이드바 -->
     <aside class="sidebar">
       <div>
         <nav class="side-nav" id="desktopNav">
@@ -998,9 +987,7 @@
       <a href="index.html" class="btn-ghost" style="justify-content:center; margin-top:16px;">← 서비스 소개 메인으로</a>
     </aside>
 
-    <!-- 메인 영역 -->
     <main class="main-area">
-      <!-- 모바일용 미션 배너 -->
       <div class="mission-card mobile-mission">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
@@ -1011,7 +998,6 @@
         </div>
       </div>
 
-      <!-- 1. 대시보드 개요 -->
       <section id="panel-overview" class="panel active">
         <div class="kpi-row">
           <div class="card">
@@ -1048,7 +1034,6 @@
         </div>
       </section>
 
-      <!-- 2. 숏폼 콘티 · 카피 스튜디오 -->
       <section id="panel-studio" class="panel">
         <div class="two-col">
           <div class="card">
@@ -1168,7 +1153,6 @@
         </div>
       </section>
 
-      <!-- 3. AR 3x3 쇼츠 촬영 스튜디오 -->
       <section id="panel-ar" class="panel">
         <div class="ar-grid">
           <div class="viewfinder">
@@ -1212,7 +1196,7 @@
             <div class="card-head">
               <div>
                 <div class="card-title">실시간 AR 3x3 쇼츠 카메라 & 녹화기</div>
-                <div class="card-sub">10초 타이머 녹화를 누르면 0~3초 훅, 3~7초 본문, 7~10초 CTA 자막이 자동 전환됩니다.</div>
+                <div class="card-sub" id="arCameraDeviceInfo">10초 타이머 녹화를 누르면 0~3초 훅, 3~7초 본문, 7~10초 CTA 자막이 자동 전환됩니다.</div>
               </div>
             </div>
 
@@ -1255,7 +1239,6 @@
         </div>
       </section>
 
-      <!-- 4. AI 숏폼 BGM 추천 & 미리듣기 -->
       <section id="panel-bgm" class="panel">
         <div class="card">
           <div class="card-head">
@@ -1270,7 +1253,6 @@
         </div>
       </section>
 
-      <!-- 5. 마케팅 캘린더 -->
       <section id="panel-calendar" class="panel">
         <div class="card">
           <div class="card-head">
@@ -1284,7 +1266,6 @@
         </div>
       </section>
 
-      <!-- 6. AI 고객 리뷰 답글 -->
       <section id="panel-reviews" class="panel">
         <div class="card">
           <div class="card-head">
@@ -1299,7 +1280,6 @@
     </main>
   </div>
 
-  <!-- 스마트폰 하단 고정 탭바 -->
   <nav class="bottom-bar" id="mobileNav" aria-label="모바일 메뉴">
     <button type="button" class="bottom-btn active" data-tab="overview" data-label="대시보드 개요">
       <span>📊</span>
@@ -1327,7 +1307,6 @@
     </button>
   </nav>
 
-  <!-- Gemini API 키 설정 모달 -->
   <div class="modal-bg" id="keyModal">
     <div class="modal-panel">
       <div style="font-size:17px; font-weight:800; margin-bottom:8px;">Gemini AI 실시간 엔진 설정</div>
@@ -1349,10 +1328,7 @@
   <div class="toast-msg" id="toastBox"></div>
 
   <script>
-    // =========================================================
-    // 1. Supabase 설정 (본인 shortform-on 프로젝트 값 입력)
-    // =========================================================
-    const SUPABASE_URL = 'https://kzembcmghyyyooytekfj.supabase.co/rest/v1/';
+    const SUPABASE_URL = 'https://kzembcmghyyyooytekfj.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_BbbliWYbhCV8VlpuCSRMQw_kFQB791Q';
 
     let db = null;
@@ -1363,15 +1339,13 @@
         !SUPABASE_URL.includes('YOUR_PROJECT_ID') &&
         !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE_ANON_KEY')
       ) {
-        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const cleanUrl = SUPABASE_URL.replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+        db = window.supabase.createClient(cleanUrl, SUPABASE_ANON_KEY);
       }
     } catch (e) {
       console.warn('Supabase 초기화 대기:', e);
     }
 
-    // =========================================================
-    // 2. BGM 추천 카탈로그 & Web Audio 실시간 신디사이저
-    // =========================================================
     const BGM_TRACKS = [
       {
         id: 'rainy-cafe',
@@ -1492,9 +1466,6 @@
       renderBgmList();
     }
 
-    // =========================================================
-    // 3. 앱 상태 & 초기 샘플 데이터
-    // =========================================================
     const appState = {
       channel: '인스타그램 릴스',
       tone: '감성·비주얼 중심',
@@ -1503,6 +1474,9 @@
       reviews: [],
       stream: null,
       facingMode: 'environment',
+      videoDevices: [],
+      deviceIndex: 0,
+      selectedDeviceId: null,
       recorder: null,
       recordedChunks: [],
       recTimer: null,
@@ -1578,9 +1552,6 @@
       ]
     };
 
-    // =========================================================
-    // 4. 초기화 및 이벤트 바인딩
-    // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       bindAllEvents();
       checkTrialMode();
@@ -1590,14 +1561,12 @@
     });
 
     function bindAllEvents() {
-      // 탭 전환 (PC & 모바일 공통)
       document.querySelectorAll('[data-tab]').forEach(btn => {
         btn.addEventListener('click', () => {
           changeTab(btn.dataset.tab, btn.dataset.label || '대시보드');
         });
       });
 
-      // 상단 모달 & 체험 배너
       document.getElementById('btnOpenKeyModal').addEventListener('click', openKeyModal);
       document.getElementById('btnCloseKeyModal').addEventListener('click', closeKeyModal);
       document.getElementById('btnSaveKey').addEventListener('click', saveKey);
@@ -1610,7 +1579,6 @@
         document.getElementById('trialBanner').classList.remove('show');
       });
 
-      // 미션 & 빠른 이동
       document.getElementById('btnMissionDesktop').addEventListener('click', runTodayMission);
       document.getElementById('btnMissionMobile').addEventListener('click', runTodayMission);
       document.getElementById('btnGoStudioFromOverview').addEventListener('click', () => {
@@ -1620,7 +1588,6 @@
         changeTab('studio', '숏폼 콘티 · 카피 스튜디오');
       });
 
-      // 스튜디오 컨트롤
       document.getElementById('inputCategory').addEventListener('change', () => {
         document.getElementById('topCategoryPill').textContent = document.getElementById('inputCategory').value;
         updateRecommendedBgm();
@@ -1655,7 +1622,6 @@
         notify('스튜디오 콘티가 촬영 뷰파인더에 연동되었습니다!');
       });
 
-      // AR 3x3 쇼츠 카메라 & 녹화
       document.getElementById('btnCamStart').addEventListener('click', () => openCamera());
       document.getElementById('btnCamFlip').addEventListener('click', flipCamera);
       document.getElementById('btnRecToggle').addEventListener('click', toggleShortsRecording);
@@ -1679,7 +1645,6 @@
         });
       });
 
-      // BGM 전체 정지
       document.getElementById('btnStopAllBgm').addEventListener('click', () => {
         stopBgmTrack();
         notify('BGM 재생이 정지되었습니다.');
@@ -1698,7 +1663,7 @@
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 3000);
     }
 
     function changeTab(tabName, label) {
@@ -1734,9 +1699,6 @@
       renderBgmList();
     }
 
-    // =========================================================
-    // 5. Gemini AI 연동 & 스마트 Rule-LLM 엔진
-    // =========================================================
     function readKey() {
       return localStorage.getItem('shortform_on_gemini_key') || '';
     }
@@ -1886,9 +1848,6 @@
       document.getElementById('kpiHookScore').textContent = `${(clamped - 5.2).toFixed(1)}%`;
     }
 
-    // =========================================================
-    // 6. Supabase & 로컬 데이터 CRUD
-    // =========================================================
     async function fetchAllData() {
       const chip = document.getElementById('dbChip');
       const txt = document.getElementById('dbChipText');
@@ -2068,44 +2027,106 @@
     }
 
     // =========================================================
-    // 7. AR 3x3 카메라 & 10초 쇼츠 실시간 녹화
+    // AR 3x3 카메라 & 전/후면 전환 (기기 장치 목록 + facingMode 지원)
     // =========================================================
-    async function openCamera() {
-      try {
-        if (appState.stream) {
-          appState.stream.getTracks().forEach(t => t.stop());
-        }
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: appState.facingMode } },
-          audio: true
-        });
-        appState.stream = stream;
-        document.getElementById('arVideo').srcObject = stream;
-        document.getElementById('arEmpty').style.display = 'none';
-        notify('카메라와 AR 3x3 쇼츠 가이드가 켜졌습니다.');
-      } catch (err) {
-        // 마이크 권한 거부 시 비디오만 재시도
-        try {
-          const vStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: appState.facingMode } },
-            audio: false
-          });
-          appState.stream = vStream;
-          document.getElementById('arVideo').srcObject = vStream;
-          document.getElementById('arEmpty').style.display = 'none';
-          notify('카메라가 켜졌습니다 (무음 모드).');
-        } catch (vErr) {
-          notify('카메라 권한을 허용해 주세요: ' + vErr.message);
-        }
+    async function refreshVideoDevices() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      appState.videoDevices = devices.filter(d => d.kind === 'videoinput');
+      return appState.videoDevices;
+    }
+
+    function stopCurrentStream() {
+      if (appState.stream) {
+        appState.stream.getTracks().forEach(t => t.stop());
+        appState.stream = null;
+      }
+      const videoEl = document.getElementById('arVideo');
+      if (videoEl) {
+        videoEl.srcObject = null;
       }
     }
 
-    function flipCamera() {
+    function updateMirrorVisual() {
+      const videoEl = document.getElementById('arVideo');
+      const label = (videoEl?.srcObject?.getVideoTracks?.()[0]?.label || '').toLowerCase();
+      const isFront = appState.facingMode === 'user' || label.includes('front') || label.includes('facetime') || label.includes('전면');
+      videoEl.classList.toggle('mirrored', isFront);
+    }
+
+    async function openCamera(overrideDeviceId = null) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        notify('현재 브라우저에서는 카메라 API를 지원하지 않습니다.');
+        return;
+      }
+
+      stopCurrentStream();
+
+      const targetDeviceId = overrideDeviceId || appState.selectedDeviceId;
+      const videoConstraint = targetDeviceId
+        ? { deviceId: { exact: targetDeviceId } }
+        : { facingMode: { ideal: appState.facingMode } };
+
+      let stream = null;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: videoConstraint,
+          audio: true
+        });
+      } catch (audioErr) {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: videoConstraint,
+            audio: false
+          });
+        } catch (vidErr) {
+          notify('카메라 권한을 허용하거나 연결된 카메라를 확인해 주세요.');
+          return;
+        }
+      }
+
+      appState.stream = stream;
+      const videoEl = document.getElementById('arVideo');
+      videoEl.srcObject = stream;
+      document.getElementById('arEmpty').style.display = 'none';
+
+      const track = stream.getVideoTracks()[0];
+      const activeId = track?.getSettings?.().deviceId || targetDeviceId || null;
+      appState.selectedDeviceId = activeId;
+
+      const devices = await refreshVideoDevices();
+      const idx = devices.findIndex(d => d.deviceId === activeId);
+      if (idx >= 0) appState.deviceIndex = idx;
+
+      updateMirrorVisual();
+
+      const camLabel = track?.label || (appState.facingMode === 'user' ? '전면 카메라' : '후면 카메라');
+      document.getElementById('arCameraDeviceInfo').textContent =
+        `연결된 카메라: ${camLabel} (인식된 카메라 ${Math.max(1, devices.length)}개)`;
+      notify(`카메라 연결됨: ${camLabel}`);
+    }
+
+    async function flipCamera() {
+      const devices = await refreshVideoDevices();
+
+      if (devices.length > 1) {
+        appState.deviceIndex = (appState.deviceIndex + 1) % devices.length;
+        const nextDev = devices[appState.deviceIndex];
+        appState.selectedDeviceId = nextDev.deviceId;
+        appState.facingMode = (nextDev.label || '').toLowerCase().includes('back') || (nextDev.label || '').toLowerCase().includes('후면')
+          ? 'environment'
+          : 'user';
+        await openCamera(nextDev.deviceId);
+        return;
+      }
+
+      appState.selectedDeviceId = null;
       appState.facingMode = appState.facingMode === 'environment' ? 'user' : 'environment';
+
       if (appState.stream) {
-        openCamera();
+        await openCamera(null);
       } else {
-        notify(`카메라 방향이 '${appState.facingMode === 'environment' ? '후면' : '전면'}'으로 설정되었습니다.`);
+        notify(`전·후면 방향이 '${appState.facingMode === 'user' ? '전면' : '후면'}'으로 설정되었습니다. 카메라 켜기를 눌러 확인하세요.`);
       }
     }
 
@@ -2113,12 +2134,10 @@
       if (appState.recorder && appState.recorder.state === 'recording') {
         stopShortsRecording();
       }
-      if (appState.stream) {
-        appState.stream.getTracks().forEach(t => t.stop());
-        appState.stream = null;
-      }
-      document.getElementById('arVideo').srcObject = null;
+      stopCurrentStream();
       document.getElementById('arEmpty').style.display = 'flex';
+      document.getElementById('arCameraDeviceInfo').textContent =
+        '10초 타이머 녹화를 누르면 0~3초 훅, 3~7초 본문, 7~10초 CTA 자막이 자동 전환됩니다.';
       notify('카메라가 꺼졌습니다.');
     }
 
@@ -2233,9 +2252,6 @@
       notify('썸네일 스냅샷이 저장되었습니다!');
     }
 
-    // =========================================================
-    // 8. 전체 화면 렌더링
-    // =========================================================
     function renderDashboard() {
       const total = appState.contents.length;
       const pending = appState.reviews.filter(r => !r.answered).length;
