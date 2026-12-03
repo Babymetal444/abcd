@@ -546,4 +546,223 @@
     <section class="hero">
       <div class="hero-badge">✨ 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션</div>
       <h1 class="hero-title">
-        촬영 구도부터 10초 숏폼 콘티·리뷰 답
+        촬영 구도부터 10초 숏폼 콘티·리뷰 답글까지,<br />
+        <span>사장님 혼자서도 3분 만에</span> 완성하세요
+      </h1>
+      <p class="hero-desc">
+        비싼 마케팅 대행사 없이 업종과 키워드만 입력하면 AI가 3초 훅 콘티와 채널별 카피를 설계하고, AR 3x3 촬영 뷰어와 Supabase 클라우드 캘린더·AI 리뷰 응대까지 한 번에 연결합니다.
+      </p>
+      <div class="hero-cta-row">
+        <a href="dashboard.html?mode=trial" class="btn-primary" style="padding: 13px 24px; font-size: 15px;">
+          무료 체험하기 (바로 시작) →
+        </a>
+        <a href="dashboard.html" class="btn-trial" style="padding: 13px 20px; font-size: 14.5px;">
+          대시보드 들어가기
+        </a>
+        <button type="button" class="btn-qr" style="padding: 13px 18px; font-size: 14.5px;" onclick="openQrModal()">
+          📱 스마트폰 QR 접속
+        </button>
+      </div>
+    </section>
+
+    <!-- 기대 효과 지표 -->
+    <section class="metrics-strip">
+      <div class="metric-card">
+        <div class="metric-num">월 120만원+</div>
+        <div class="metric-label">평균 마케팅 대행 외주비 절감</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">3분 완성</div>
+        <div class="metric-label">10초 숏폼 콘티 · 카피 · 해시태그</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">76.8%</div>
+        <div class="metric-label">AR 3x3 가이드 기반 3초 훅 유지율</div>
+      </div>
+    </section>
+
+    <!-- 실제 대시보드 라이브 미리보기 -->
+    <section id="preview" class="showcase-box">
+      <div class="showcase-top">
+        <div class="window-dots">
+          <span class="w-dot"></span>
+          <span class="w-dot"></span>
+          <span class="w-dot"></span>
+          <span style="font-size: 13px; font-weight: 700; margin-left: 6px;">숏폼온 AI 실시간 워크스페이스 미리보기</span>
+        </div>
+        <span class="live-pill">● Supabase DB · AI 엔진 실시간 연동</span>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="preview-panel">
+          <span class="preview-tag">🪄 AI 숏폼 콘티 · 카피 스튜디오</span>
+          <div style="font-size: 15px; font-weight: 800; margin-bottom: 6px;">
+            [카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티
+          </div>
+          <div class="cut-pills">
+            <div class="cut-pill">
+              <strong>0~3초 (훅)</strong>
+              탑뷰 컵 붓기 + 빗소리 컷
+            </div>
+            <div class="cut-pill">
+              <strong>3~7초 (본문)</strong>
+              라떼 층·질감 클로즈업
+            </div>
+            <div class="cut-pill">
+              <strong>7~10초 (CTA)</strong>
+              1+1 혜택 시간·위치 자막
+            </div>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
+            "비 오는 날엔 따뜻한 수제 라떼 한 잔이죠! 오늘 매장 방문 시 수제 라떼 1+1 혜택을 드립니다."
+          </p>
+        </div>
+
+        <div class="preview-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="preview-tag">💬 AI 고객 리뷰 자동 응대 & 캘린더</span>
+            <div style="background: #fff; border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px; margin-bottom: 10px;">
+              <div style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">김지은 · 네이버 영수증 ★★★★★</div>
+              <div style="font-size: 12px; color: var(--text-muted);">"릴스 보고 찾아왔는데 크림 라떼가 정말 고소하고 매장 분위기도 좋아요!"</div>
+            </div>
+            <div style="background: var(--pink-light); border: 1px solid var(--pink-border); border-radius: 12px; padding: 11px; font-size: 12px; color: #be185d;">
+              <strong>AI 추천 답글:</strong> 지은님, 숏폼 영상 보고 방문해 주셔서 감사합니다! 다음에도 기분 좋은 경험 드리겠습니다 :)
+            </div>
+          </div>
+          <div style="margin-top: 14px; text-align: right;">
+            <a href="dashboard.html?mode=trial" class="btn-primary" style="font-size: 12.5px; padding: 9px 14px;">
+              직접 체험해 보기 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4대 핵심 기능 -->
+    <section id="features">
+      <div class="section-head">
+        <h2 class="section-title">소상공인 마케팅에 꼭 필요한 4가지 핵심 기능</h2>
+        <p class="section-sub">기획부터 촬영, 일정 관리, 고객 리뷰 응대까지 하나의 대시보드에서 해결합니다.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🪄</div>
+          <div class="feature-title">AI 10초 숏폼 콘티</div>
+          <p class="feature-desc">업종·채널·톤앤매너에 맞춰 0~3초 훅, 본문, CTA 컷과 해시태그를 자동 생성합니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📷</div>
+          <div class="feature-title">AR 3x3 촬영 뷰어</div>
+          <p class="feature-desc">실시간 카메라 위에 3x3 황금비율 격자와 릴스·쇼츠 자막 안전영역을 띄워줍니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗓️</div>
+          <div class="feature-title">원클릭 마케팅 캘린더</div>
+          <p class="feature-desc">생성한 콘텐츠를 Supabase DB에 저장하고 예약됨·발행완료 상태를 실시간 관리합니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <div class="feature-title">AI 고객 리뷰 응대</div>
+          <p class="feature-desc">네이버·배달앱·당근 리뷰를 분석해 정중한 사장님 답글 초안을 즉시 작성합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 무료 체험 유도 배너 -->
+    <section id="start" class="cta-banner">
+      <h2 style="font-size: 23px; font-weight: 800; margin-bottom: 8px;">지금 바로 우리 매장 첫 숏폼 콘티를 만들어 보세요</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
+        별도 설치 없이 PC와 스마트폰 브라우저에서 즉시 무료 체험할 수 있습니다.
+      </p>
+      <div class="hero-cta-row">
+        <a href="dashboard.html?mode=trial" class="btn-primary" style="padding: 12px 24px; font-size: 14.5px;">
+          무료 체험하기 →
+        </a>
+        <button type="button" class="btn-qr" style="padding: 12px 18px; font-size: 14px;" onclick="openQrModal()">
+          📱 QR 코드로 모바일 열기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    숏폼온 AI · 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션
+  </footer>
+
+  <!-- QR 코드 모달 -->
+  <div class="modal-backdrop" id="qrModal" onclick="if (event.target === this) closeQrModal()">
+    <div class="modal-card">
+      <div style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">📱 스마트폰으로 바로 접속하기</div>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+        휴대폰 기본 카메라로 스캔하면 <strong>숏폼온 AI 대시보드</strong>로 바로 연결됩니다.
+      </p>
+      <div class="qr-box">
+        <div id="qrCodeRender"></div>
+      </div>
+      <div class="qr-url" id="qrUrlText"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-trial" style="padding: 9px 13px; font-size: 12.5px;" onclick="copyQrUrl()">주소 복사</button>
+        <button type="button" class="btn-trial" style="padding: 9px 13px; font-size: 12.5px;" onclick="downloadQrPng()">QR 저장</button>
+        <button type="button" class="btn-primary" style="padding: 9px 15px;" onclick="closeQrModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getDashboardUrl() {
+      return new URL('dashboard.html', window.location.href).href;
+    }
+
+    function openQrModal() {
+      const url = getDashboardUrl();
+      document.getElementById('qrUrlText').textContent = url;
+      const box = document.getElementById('qrCodeRender');
+      box.innerHTML = '';
+
+      if (typeof window.QRCode === 'function') {
+        new window.QRCode(box, {
+          text: url,
+          width: 188,
+          height: 188,
+          colorDark: '#292524',
+          colorLight: '#fffaf5',
+          correctLevel: window.QRCode.CorrectLevel.H
+        });
+      } else {
+        // 외부 스크립트 차단/지연 시 즉시 대체 QR 이미지 표시
+        const img = document.createElement('img');
+        img.alt = '대시보드 접속 QR 코드';
+        img.width = 188;
+        img.height = 188;
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=188x188&color=292524&bgcolor=fffaf5&data=' + encodeURIComponent(url);
+        box.appendChild(img);
+      }
+
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.remove('open');
+    }
+
+    function copyQrUrl() {
+      const url = getDashboardUrl();
+      navigator.clipboard?.writeText(url);
+      alert('대시보드 접속 주소가 복사되었습니다:\n' + url);
+    }
+
+    function downloadQrPng() {
+      const img = document.querySelector('#qrCodeRender img');
+      const canvas = document.querySelector('#qrCodeRender canvas');
+      const src = img ? img.src : (canvas ? canvas.toDataURL('image/png') : '');
+      if (!src) return;
+
+      const a = document.createElement('a');
+      a.download = 'shortform-on-qr.png';
+      a.href = src;
+      a.click();
+    }
+  </script>
+</body>
+</html>
