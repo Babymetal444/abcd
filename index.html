@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>숏폼온 AI — 소상공인을 위한 AI 셀프 마케팅</title>
+  <title>숏폼온 AI — 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -11,14 +11,19 @@
     :root {
       --bg-cream: #fffaf5;
       --bg-card: #ffffff;
+      --bg-soft: #fff3eb;
       --pink-main: #f472b6;
+      --pink-deep: #db2777;
       --pink-pastel: #f9a8d4;
       --pink-light: #fdf2f8;
       --pink-border: #fbcfe8;
       --text-dark: #292524;
       --text-muted: #78716c;
       --border-soft: #f3e8e2;
-      --shadow-sm: 0 8px 24px rgba(244, 114, 182, 0.08);
+      --green-bg: #ecfdf5;
+      --green-text: #059669;
+      --shadow-sm: 0 8px 28px rgba(244, 114, 182, 0.08);
+      --shadow-lg: 0 20px 50px rgba(244, 114, 182, 0.14);
     }
 
     * {
@@ -26,6 +31,10 @@
       margin: 0;
       padding: 0;
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -38,10 +47,10 @@
 
     /* 상단 네비게이션 */
     .topbar {
-      height: 68px;
-      padding: 0 28px;
-      background: rgba(255, 250, 245, 0.94);
-      backdrop-filter: blur(10px);
+      height: 70px;
+      padding: 0 32px;
+      background: rgba(255, 250, 245, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
@@ -49,20 +58,20 @@
       gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--text-dark);
     }
 
     .brand-badge {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 11px;
       background: linear-gradient(135deg, #f9a8d4, #f472b6);
       color: #fff;
@@ -71,13 +80,31 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.28);
     }
 
     .brand-name {
       font-weight: 800;
-      font-size: 17px;
-      letter-spacing: -0.3px;
+      font-size: 18px;
+      letter-spacing: -0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--pink-deep);
     }
 
     .nav-actions {
@@ -107,7 +134,29 @@
       transform: translateY(-1px);
     }
 
-    .btn-enter {
+    .btn-trial {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-dark);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-trial:hover {
+      border-color: var(--pink-pastel);
+      background: var(--pink-light);
+    }
+
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -120,33 +169,35 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.28);
+      box-shadow: 0 4px 14px rgba(244, 114, 182, 0.3);
       transition: all 0.15s ease;
       white-space: nowrap;
     }
 
-    .btn-enter:hover {
+    .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(244, 114, 182, 0.36);
+      box-shadow: 0 7px 20px rgba(244, 114, 182, 0.38);
     }
 
-    /* 본문 */
+    /* 히어로 영역 */
     .container {
-      max-width: 1080px;
+      max-width: 1140px;
       width: 100%;
       margin: 0 auto;
-      padding: 52px 24px 64px;
+      padding: 56px 24px 80px;
       flex: 1;
     }
 
     .hero {
       text-align: center;
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto 48px;
     }
 
-    .hero-tag {
-      display: inline-block;
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--pink-light);
@@ -154,15 +205,15 @@
       color: #be185d;
       font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .hero-title {
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: -0.7px;
-      margin-bottom: 14px;
+      line-height: 1.28;
+      letter-spacing: -0.8px;
+      margin-bottom: 16px;
       word-break: keep-all;
     }
 
@@ -171,14 +222,14 @@
     }
 
     .hero-desc {
-      font-size: 15.5px;
-      line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.68;
       color: var(--text-muted);
-      margin-bottom: 26px;
+      margin-bottom: 30px;
       word-break: keep-all;
     }
 
-    .hero-buttons {
+    .hero-cta-row {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -186,10 +237,151 @@
       flex-wrap: wrap;
     }
 
-    .grid-4 {
+    /* 핵심 지표 배너 */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 20px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 라이브 대시보드 미리보기 쇼케이스 */
+    .showcase-box {
+      background: var(--bg-card);
+      border: 1px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 56px;
+    }
+
+    .showcase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .w-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fbcfe8;
+    }
+
+    .w-dot:first-child { background: #f472b6; }
+
+    .live-pill {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid #a7f3d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .preview-panel {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .preview-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #db2777;
+      background: var(--pink-light);
+      padding: 4px 9px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cut-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .cut-pill {
+      background: #fff;
+      border: 1px solid var(--pink-border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11.5px;
+    }
+
+    .cut-pill strong {
+      display: block;
+      color: #be185d;
+      margin-bottom: 3px;
+    }
+
+    /* 섹션 타이틀 */
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* 4대 핵심 기능 */
+    .feature-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
+      margin-bottom: 52px;
     }
 
     .feature-card {
@@ -198,25 +390,31 @@
       border-radius: 20px;
       padding: 22px 18px;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink-pastel);
     }
 
     .feature-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: var(--pink-light);
       border: 1px solid var(--pink-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
-      margin-bottom: 12px;
+      font-size: 20px;
+      margin-bottom: 13px;
     }
 
     .feature-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .feature-desc {
@@ -226,11 +424,20 @@
       word-break: keep-all;
     }
 
+    /* 하단 무료 체험 유도 배너 */
+    .cta-banner {
+      background: linear-gradient(135deg, #fff1f7 0%, #ffe6f2 100%);
+      border: 1px solid var(--pink-border);
+      border-radius: 24px;
+      padding: 34px 28px;
+      text-align: center;
+    }
+
     /* QR 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(41, 37, 36, 0.45);
+      background: rgba(41, 37, 36, 0.48);
       display: none;
       align-items: center;
       justify-content: center;
@@ -245,12 +452,12 @@
     .modal-card {
       background: #fff;
       border: 1px solid var(--pink-border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 26px 22px;
-      width: 370px;
+      width: 380px;
       max-width: 100%;
       text-align: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
     }
 
     .qr-box {
@@ -262,6 +469,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 220px;
+      min-height: 220px;
     }
 
     .qr-url {
@@ -282,105 +491,59 @@
       flex-wrap: wrap;
     }
 
-    .btn-sub {
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-      background: #fff;
-      color: var(--text-dark);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-sub:hover {
-      background: var(--pink-light);
-      border-color: var(--pink-border);
-    }
-
     .footer {
       text-align: center;
-      padding: 18px;
+      padding: 20px;
       font-size: 12px;
       color: var(--text-muted);
       border-top: 1px solid var(--border-soft);
     }
 
-    @media (max-width: 900px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .topbar { padding: 0 14px; height: 62px; }
+      .topbar { padding: 0 14px; height: 64px; }
       .brand-name { font-size: 15.5px; }
+      .btn-trial { display: none; }
       .btn-qr { padding: 8px 11px; font-size: 12.5px; }
-      .btn-enter { padding: 8px 13px; font-size: 12.5px; }
+      .btn-primary { padding: 8px 13px; font-size: 12.5px; }
       .hero-title { font-size: 27px; }
       .hero-desc { font-size: 14px; }
-      .grid-4 { grid-template-columns: 1fr; }
+      .metrics-strip, .feature-grid, .cut-pills { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- 상단 네비게이션: 무료 체험하기 + QR 코드 + 대시보드 들어가기 -->
   <header class="topbar">
     <a href="index.html" class="brand">
       <div class="brand-badge">숏</div>
       <span class="brand-name">숏폼온 AI</span>
     </a>
 
+    <nav class="nav-links">
+      <a href="#preview">솔루션 미리보기</a>
+      <a href="#features">핵심 기능</a>
+      <a href="#start">무료 체험 안내</a>
+    </nav>
+
     <div class="nav-actions">
+      <a href="dashboard.html?mode=trial" class="btn-trial">무료 체험하기</a>
       <button type="button" class="btn-qr" onclick="openQrModal()">
         <span>📱</span>
         <span>QR 코드</span>
       </button>
-      <a href="dashboard.html" class="btn-enter">대시보드 들어가기 →</a>
+      <a href="dashboard.html" class="btn-primary">대시보드 들어가기 →</a>
     </div>
   </header>
 
   <main class="container">
+    <!-- 히어로 영역 -->
     <section class="hero">
-      <div class="hero-tag">소상공인 AI 셀프 마케팅 플랫폼</div>
+      <div class="hero-badge">✨ 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션</div>
       <h1 class="hero-title">
-        10초 숏폼 콘티부터 리뷰 답글까지,<br />
-        <span>매장 운영에 맞춰 바로</span> 만들어 보세요
-      </h1>
-      <p class="hero-desc">
-        업종과 홍보 키워드만 입력하면 숏폼 촬영 콘티, 카피, 해시태그를 구성하고 AR 3x3 촬영 가이드와 고객 리뷰 응대까지 한 곳에서 관리할 수 있습니다.
-      </p>
-      <div class="hero-buttons">
-        <a href="dashboard.html" class="btn-enter" style="padding: 12px 22px; font-size: 14.5px;">
-          대시보드 들어가기 →
-        </a>
-        <button type="button" class="btn-qr" style="padding: 12px 18px; font-size: 14px;" onclick="openQrModal()">
-          📱 QR 코드 보기
-        </button>
-      </div>
-    </section>
-
-    <section class="grid-4">
-      <div class="feature-card">
-        <div class="feature-icon">🪄</div>
-        <div class="feature-title">AI 숏폼 콘티</div>
-        <p class="feature-desc">0~3초 훅, 본문, CTA 컷 구성과 채널별 카피·해시태그를 생성합니다.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📷</div>
-        <div class="feature-title">AR 3x3 촬영 뷰어</div>
-        <p class="feature-desc">카메라 화면 위에 3x3 구도선과 자막 안전영역을 함께 띄웁니다.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🗓️</div>
-        <div class="feature-title">마케팅 캘린더</div>
-        <p class="feature-desc">예약·발행 콘텐츠 일정을 정리하고 상태를 바로 관리합니다.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💬</div>
-        <div class="feature-title">AI 고객 리뷰 답글</div>
-        <p class="feature-desc">고객 리뷰에 어울리는 답글 초안을 생성하고 기록합니다.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    숏폼온 AI · 소상공인을 위한 AI 데이터 기반 셀프 마케팅
-  </footer>
+        촬영 구도부터 10초 숏폼 콘티·리뷰 답
