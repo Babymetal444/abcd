@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>숏폼온 AI — 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션</title>
+  <title>숏폼온 AI (shortform-on) — 소상공인을 위한 AI 셀프 마케팅 플랫폼</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -17,13 +17,15 @@
       --pink-pastel: #f9a8d4;
       --pink-light: #fdf2f8;
       --pink-border: #fbcfe8;
+      --lemon-soft: #fefce8;
+      --lemon-border: #fde68a;
       --text-dark: #292524;
       --text-muted: #78716c;
       --border-soft: #f3e8e2;
       --green-bg: #ecfdf5;
       --green-text: #059669;
       --shadow-sm: 0 8px 28px rgba(244, 114, 182, 0.08);
-      --shadow-lg: 0 20px 50px rgba(244, 114, 182, 0.14);
+      --shadow-lg: 0 22px 54px rgba(244, 114, 182, 0.15);
     }
 
     * {
@@ -45,9 +47,9 @@
       flex-direction: column;
     }
 
-    /* 상단 네비게이션 */
+    /* 상단 헤더 */
     .topbar {
-      height: 70px;
+      height: 72px;
       padding: 0 32px;
       background: rgba(255, 250, 245, 0.92);
       backdrop-filter: blur(12px);
@@ -67,6 +69,7 @@
       gap: 11px;
       text-decoration: none;
       color: var(--text-dark);
+      flex-shrink: 0;
     }
 
     .brand-badge {
@@ -100,7 +103,7 @@
       color: var(--text-muted);
       font-size: 14px;
       font-weight: 600;
-      transition: color 0.15s;
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
@@ -110,40 +113,19 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .btn-qr {
+    .btn-outline {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 9px 14px;
       border-radius: 12px;
-      border: 1px solid var(--pink-border);
-      background: #fff;
-      color: #be185d;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .btn-qr:hover {
-      background: var(--pink-light);
-      transform: translateY(-1px);
-    }
-
-    .btn-trial {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 12px;
       border: 1px solid var(--border-soft);
       background: #fff;
       color: var(--text-dark);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
@@ -151,16 +133,39 @@
       white-space: nowrap;
     }
 
-    .btn-trial:hover {
+    .btn-outline:hover {
       border-color: var(--pink-pastel);
       background: var(--pink-light);
+      color: #be185d;
+    }
+
+    .btn-qr {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--pink-border);
+      background: var(--pink-light);
+      color: #be185d;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-qr:hover {
+      background: #fce7f3;
+      transform: translateY(-1px);
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 10px 18px;
+      padding: 10px 17px;
       border-radius: 12px;
       border: none;
       background: linear-gradient(135deg, #f9a8d4, #f472b6);
@@ -179,19 +184,20 @@
       box-shadow: 0 7px 20px rgba(244, 114, 182, 0.38);
     }
 
-    /* 히어로 영역 */
+    /* 메인 컨테이너 */
     .container {
       max-width: 1140px;
       width: 100%;
       margin: 0 auto;
-      padding: 56px 24px 80px;
+      padding: 52px 24px 84px;
       flex: 1;
     }
 
+    /* 히어로 */
     .hero {
       text-align: center;
-      max-width: 760px;
-      margin: 0 auto 48px;
+      max-width: 800px;
+      margin: 0 auto 44px;
     }
 
     .hero-badge {
@@ -223,9 +229,9 @@
 
     .hero-desc {
       font-size: 16px;
-      line-height: 1.68;
+      line-height: 1.7;
       color: var(--text-muted);
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       word-break: keep-all;
     }
 
@@ -233,32 +239,50 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    /* 핵심 지표 배너 */
+    .logged-user-pill {
+      display: none;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      border: 1px solid #a7f3d0;
+      color: var(--green-text);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .logged-user-pill.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 지표 카드 */
     .metrics-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
-      margin-bottom: 48px;
+      margin-bottom: 56px;
     }
 
     .metric-card {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 20px 22px;
+      border-radius: 20px;
+      padding: 22px;
       text-align: center;
       box-shadow: var(--shadow-sm);
     }
 
     .metric-num {
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 800;
       color: var(--pink-deep);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .metric-label {
@@ -267,22 +291,175 @@
       color: var(--text-muted);
     }
 
-    /* 라이브 대시보드 미리보기 쇼케이스 */
-    .showcase-box {
-      background: var(--bg-card);
-      border: 1px solid var(--pink-border);
-      border-radius: 26px;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
-      margin-bottom: 56px;
+    /* 섹션 헤드 */
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
     }
 
-    .showcase-top {
+    .section-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #db2777;
+      background: var(--pink-light);
+      border: 1px solid var(--pink-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* 기능 소개 그리드 */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink-pastel);
+    }
+
+    .feature-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--pink-light);
+      border: 1px solid var(--pink-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .feature-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--lemon-soft);
+      border: 1px solid var(--lemon-border);
+      color: #92400e;
+    }
+
+    .feature-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .feature-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-dark);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    /* 작동 순서 & 대시보드 미리보기 */
+    .workflow-box {
+      background: var(--bg-card);
+      border: 1px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 60px;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .step-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--pink-deep);
+      margin-bottom: 5px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .preview-window {
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      background: #fffdfb;
+      padding: 20px;
+    }
+
+    .preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border-soft);
       flex-wrap: wrap;
       gap: 10px;
@@ -313,127 +490,51 @@
       font-weight: 700;
     }
 
-    .showcase-grid {
+    .preview-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 18px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
     }
 
-    .preview-panel {
-      background: var(--bg-cream);
+    .preview-card {
+      background: #fff;
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 16px;
     }
 
-    .preview-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: #db2777;
-      background: var(--pink-light);
-      padding: 4px 9px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-    }
-
-    .cut-pills {
+    .cut-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin: 12px 0;
     }
 
-    .cut-pill {
-      background: #fff;
+    .cut-chip {
+      background: var(--pink-light);
       border: 1px solid var(--pink-border);
       border-radius: 10px;
       padding: 9px;
       font-size: 11.5px;
     }
 
-    .cut-pill strong {
+    .cut-chip strong {
       display: block;
       color: #be185d;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
-    /* 섹션 타이틀 */
-    .section-head {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .section-title {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      font-size: 14.5px;
-      color: var(--text-muted);
-    }
-
-    /* 4대 핵심 기능 */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 52px;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 22px 18px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--pink-pastel);
-    }
-
-    .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--pink-light);
-      border: 1px solid var(--pink-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 13px;
-    }
-
-    .feature-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-
-    .feature-desc {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      word-break: keep-all;
-    }
-
-    /* 하단 무료 체험 유도 배너 */
+    /* 하단 시작 영역 */
     .cta-banner {
-      background: linear-gradient(135deg, #fff1f7 0%, #ffe6f2 100%);
+      background: linear-gradient(135deg, #fff1f7 0%, #fff6ea 100%);
       border: 1px solid var(--pink-border);
-      border-radius: 24px;
-      padding: 34px 28px;
+      border-radius: 26px;
+      padding: 36px 28px;
       text-align: center;
+      box-shadow: var(--shadow-sm);
     }
 
-    /* QR 모달 */
+    /* 모달 공통 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -453,24 +554,52 @@
       background: #fff;
       border: 1px solid var(--pink-border);
       border-radius: 24px;
-      padding: 26px 22px;
-      width: 380px;
+      padding: 26px 24px;
+      width: 410px;
       max-width: 100%;
-      text-align: center;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
     }
 
+    .field {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #fffdfb;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+    }
+
+    .control:focus {
+      border-color: var(--pink-main);
+      background: #fff;
+    }
+
     .qr-box {
-      margin: 16px auto;
-      padding: 16px;
+      margin: 14px auto;
+      padding: 14px;
       border-radius: 18px;
       background: var(--bg-cream);
       border: 1.5px dashed var(--pink-pastel);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 220px;
-      min-height: 220px;
+      min-width: 216px;
+      min-height: 216px;
     }
 
     .qr-url {
@@ -482,6 +611,7 @@
       border-radius: 10px;
       word-break: break-all;
       margin-bottom: 16px;
+      text-align: center;
     }
 
     .modal-actions {
@@ -493,7 +623,7 @@
 
     .footer {
       text-align: center;
-      padding: 20px;
+      padding: 22px;
       font-size: 12px;
       color: var(--text-muted);
       border-top: 1px solid var(--border-soft);
@@ -501,24 +631,22 @@
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .feature-grid { grid-template-columns: repeat(2, 1fr); }
-      .showcase-grid { grid-template-columns: 1fr; }
+      .feature-grid, .steps-row, .preview-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .topbar { padding: 0 14px; height: 64px; }
       .brand-name { font-size: 15.5px; }
-      .btn-trial { display: none; }
-      .btn-qr { padding: 8px 11px; font-size: 12.5px; }
-      .btn-primary { padding: 8px 13px; font-size: 12.5px; }
-      .hero-title { font-size: 27px; }
+      .btn-outline.hide-sm { display: none; }
+      .btn-qr, .btn-outline, .btn-primary { padding: 8px 11px; font-size: 12px; }
+      .hero-title { font-size: 28px; }
       .hero-desc { font-size: 14px; }
-      .metrics-strip, .feature-grid, .cut-pills { grid-template-columns: 1fr; }
+      .metrics-strip, .cut-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- 상단 네비게이션: 무료 체험하기 + QR 코드 + 대시보드 들어가기 -->
+  <!-- 상단 네비게이션 -->
   <header class="topbar">
     <a href="index.html" class="brand">
       <div class="brand-badge">숏</div>
@@ -526,42 +654,49 @@
     </a>
 
     <nav class="nav-links">
-      <a href="#preview">솔루션 미리보기</a>
-      <a href="#features">핵심 기능</a>
-      <a href="#start">무료 체험 안내</a>
+      <a href="#features">주요 기능</a>
+      <a href="#workflow">작동 방식</a>
+      <a href="#start">시작하기</a>
     </nav>
 
     <div class="nav-actions">
-      <a href="dashboard.html?mode=trial" class="btn-trial">무료 체험하기</a>
+      <button type="button" class="btn-outline" id="btnOpenLoginTop">로그인</button>
+      <a href="dashboard.html?mode=trial" class="btn-outline hide-sm">무료 체험하기</a>
       <button type="button" class="btn-qr" onclick="openQrModal()">
         <span>📱</span>
         <span>QR 코드</span>
       </button>
-      <a href="dashboard.html" class="btn-primary">대시보드 들어가기 →</a>
+      <a href="dashboard.html" class="btn-primary">대시보드 →</a>
     </div>
   </header>
 
   <main class="container">
-    <!-- 히어로 영역 -->
+    <!-- 히어로 섹션 -->
     <section class="hero">
-      <div class="hero-badge">✨ 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션</div>
+      <div class="hero-badge">✨ 소상공인을 위한 AI 데이터 기반 셀프 마케팅 플랫폼</div>
       <h1 class="hero-title">
-        촬영 구도부터 10초 숏폼 콘티·리뷰 답글까지,<br />
-        <span>사장님 혼자서도 3분 만에</span> 완성하세요
+        콘티 기획부터 AR 쇼츠 촬영·BGM·리뷰 답글까지,<br />
+        <span>사장님 혼자서도 3분 만에</span> 끝내는 셀프 마케팅
       </h1>
       <p class="hero-desc">
-        비싼 마케팅 대행사 없이 업종과 키워드만 입력하면 AI가 3초 훅 콘티와 채널별 카피를 설계하고, AR 3x3 촬영 뷰어와 Supabase 클라우드 캘린더·AI 리뷰 응대까지 한 번에 연결합니다.
+        숏폼온 AI(shortform-on)는 마케팅 대행사 없이도 매장 업종과 이벤트 키워드만으로 <strong>10초 숏폼 콘티</strong>를 짜고, <strong>AR 3x3 뷰파인더와 추천 BGM</strong>으로 바로 촬영하며, <strong>캘린더와 AI 리뷰 답글</strong>까지 한곳에서 관리하는 소상공인 전용 워크스페이스입니다.
       </p>
+
       <div class="hero-cta-row">
-        <a href="dashboard.html?mode=trial" class="btn-primary" style="padding: 13px 24px; font-size: 15px;">
-          무료 체험하기 (바로 시작) →
+        <a href="dashboard.html?mode=trial" class="btn-primary" style="padding: 13px 22px; font-size: 14.5px;">
+          무료 체험하기 →
         </a>
-        <a href="dashboard.html" class="btn-trial" style="padding: 13px 20px; font-size: 14.5px;">
-          대시보드 들어가기
-        </a>
-        <button type="button" class="btn-qr" style="padding: 13px 18px; font-size: 14.5px;" onclick="openQrModal()">
-          📱 스마트폰 QR 접속
+        <button type="button" class="btn-outline" style="padding: 13px 18px; font-size: 14px;" id="btnOpenLoginHero">
+          🔐 사장님 로그인
         </button>
+        <button type="button" class="btn-qr" style="padding: 13px 16px; font-size: 14px;" onclick="openQrModal()">
+          📱 모바일 QR 접속
+        </button>
+      </div>
+
+      <div class="logged-user-pill" id="loggedUserPill">
+        <span id="loggedUserText"></span>
+        <button type="button" class="btn-outline" style="padding: 3px 9px; font-size: 11px;" id="btnLogout">로그아웃</button>
       </div>
     </section>
 
@@ -569,130 +704,238 @@
     <section class="metrics-strip">
       <div class="metric-card">
         <div class="metric-num">월 120만원+</div>
-        <div class="metric-label">평균 마케팅 대행 외주비 절감</div>
+        <div class="metric-label">마케팅 대행 외주비 절감 효과</div>
       </div>
       <div class="metric-card">
         <div class="metric-num">3분 완성</div>
-        <div class="metric-label">10초 숏폼 콘티 · 카피 · 해시태그</div>
+        <div class="metric-label">10초 숏폼 콘티 · 카피 · 추천 BGM</div>
       </div>
       <div class="metric-card">
-        <div class="metric-num">76.8%</div>
-        <div class="metric-label">AR 3x3 가이드 기반 3초 훅 유지율</div>
+        <div class="metric-num">1 워크스페이스</div>
+        <div class="metric-label">AR 촬영 · 일정 캘린더 · 리뷰 응대 통합</div>
       </div>
     </section>
 
-    <!-- 실제 대시보드 라이브 미리보기 -->
-    <section id="preview" class="showcase-box">
-      <div class="showcase-top">
-        <div class="window-dots">
-          <span class="w-dot"></span>
-          <span class="w-dot"></span>
-          <span class="w-dot"></span>
-          <span style="font-size: 13px; font-weight: 700; margin-left: 6px;">숏폼온 AI 실시간 워크스페이스 미리보기</span>
-        </div>
-        <span class="live-pill">● Supabase DB · AI 엔진 실시간 연동</span>
-      </div>
-
-      <div class="showcase-grid">
-        <div class="preview-panel">
-          <span class="preview-tag">🪄 AI 숏폼 콘티 · 카피 스튜디오</span>
-          <div style="font-size: 15px; font-weight: 800; margin-bottom: 6px;">
-            [카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티
-          </div>
-          <div class="cut-pills">
-            <div class="cut-pill">
-              <strong>0~3초 (훅)</strong>
-              탑뷰 컵 붓기 + 빗소리 컷
-            </div>
-            <div class="cut-pill">
-              <strong>3~7초 (본문)</strong>
-              라떼 층·질감 클로즈업
-            </div>
-            <div class="cut-pill">
-              <strong>7~10초 (CTA)</strong>
-              1+1 혜택 시간·위치 자막
-            </div>
-          </div>
-          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.55;">
-            "비 오는 날엔 따뜻한 수제 라떼 한 잔이죠! 오늘 매장 방문 시 수제 라떼 1+1 혜택을 드립니다."
-          </p>
-        </div>
-
-        <div class="preview-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <span class="preview-tag">💬 AI 고객 리뷰 자동 응대 & 캘린더</span>
-            <div style="background: #fff; border: 1px solid var(--border-soft); border-radius: 12px; padding: 12px; margin-bottom: 10px;">
-              <div style="font-size: 12px; font-weight: 700; margin-bottom: 4px;">김지은 · 네이버 영수증 ★★★★★</div>
-              <div style="font-size: 12px; color: var(--text-muted);">"릴스 보고 찾아왔는데 크림 라떼가 정말 고소하고 매장 분위기도 좋아요!"</div>
-            </div>
-            <div style="background: var(--pink-light); border: 1px solid var(--pink-border); border-radius: 12px; padding: 11px; font-size: 12px; color: #be185d;">
-              <strong>AI 추천 답글:</strong> 지은님, 숏폼 영상 보고 방문해 주셔서 감사합니다! 다음에도 기분 좋은 경험 드리겠습니다 :)
-            </div>
-          </div>
-          <div style="margin-top: 14px; text-align: right;">
-            <a href="dashboard.html?mode=trial" class="btn-primary" style="font-size: 12.5px; padding: 9px 14px;">
-              직접 체험해 보기 →
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4대 핵심 기능 -->
+    <!-- 주요 기능 상세 소개 -->
     <section id="features">
       <div class="section-head">
-        <h2 class="section-title">소상공인 마케팅에 꼭 필요한 4가지 핵심 기능</h2>
-        <p class="section-sub">기획부터 촬영, 일정 관리, 고객 리뷰 응대까지 하나의 대시보드에서 해결합니다.</p>
+        <span class="section-tag">CORE FEATURES</span>
+        <h2 class="section-title">어떤 기능이 들어 있나요?</h2>
+        <p class="section-sub">
+          초보 사장님도 고민 없이 따라 할 수 있도록 숏폼 제작과 매장 홍보 운영에 꼭 필요한 핵심 기능을 담았습니다.
+        </p>
       </div>
 
       <div class="feature-grid">
         <div class="feature-card">
-          <div class="feature-icon">🪄</div>
-          <div class="feature-title">AI 10초 숏폼 콘티</div>
-          <p class="feature-desc">업종·채널·톤앤매너에 맞춰 0~3초 훅, 본문, CTA 컷과 해시태그를 자동 생성합니다.</p>
+          <div class="feature-top">
+            <div class="feature-icon">🪄</div>
+            <span class="feature-chip">콘티 & 훅 분석</span>
+          </div>
+          <div class="feature-title">AI 10초 숏폼 콘티 · 카피 스튜디오</div>
+          <p class="feature-desc">
+            업종, 채널(인스타그램 릴스·유튜브 쇼츠·당근마켓), 톤앤매너와 키워드를 입력하면 시청자 이탈을 줄이는 3컷 구성과 캡션·해시태그를 생성합니다.
+          </p>
+          <ul class="feature-bullets">
+            <li>• 0~3초 훅 / 3~7초 본문 / 7~10초 CTA 컷별 촬영 가이드 제공</li>
+            <li>• 예상 3초 훅 이탈방지 점수 시뮬레이션 및 문구 직접 수정</li>
+          </ul>
         </div>
+
         <div class="feature-card">
-          <div class="feature-icon">📷</div>
-          <div class="feature-title">AR 3x3 촬영 뷰어</div>
-          <p class="feature-desc">실시간 카메라 위에 3x3 황금비율 격자와 릴스·쇼츠 자막 안전영역을 띄워줍니다.</p>
+          <div class="feature-top">
+            <div class="feature-icon">📷</div>
+            <span class="feature-chip">실시간 녹화 & 구도</span>
+          </div>
+          <div class="feature-title">AR 3x3 쇼츠 촬영 & 10초 녹화기</div>
+          <p class="feature-desc">
+            9:16 세로형 쇼츠 비율에 맞춰 3x3 황금비율 격자와 플랫폼 UI 안전영역을 띄워주며, 브라우저에서 바로 10초 쇼츠 영상을 녹화하고 다운로드할 수 있습니다.
+          </p>
+          <ul class="feature-bullets">
+            <li>• 0초·3초·7초 타이머에 맞춰 컷별 자막 오버레이 자동 전환</li>
+            <li>• 전·후면 카메라 전환, 안전영역 토글, 썸네일 스냅샷 저장 지원</li>
+          </ul>
         </div>
+
         <div class="feature-card">
-          <div class="feature-icon">🗓️</div>
-          <div class="feature-title">원클릭 마케팅 캘린더</div>
-          <p class="feature-desc">생성한 콘텐츠를 Supabase DB에 저장하고 예약됨·발행완료 상태를 실시간 관리합니다.</p>
+          <div class="feature-top">
+            <div class="feature-icon">🎵</div>
+            <span class="feature-chip">BPM & 무드 매칭</span>
+          </div>
+          <div class="feature-title">AI 숏폼 BGM 추천 & 미리듣기</div>
+          <p class="feature-desc">
+            매장 업종과 콘티 분위기에 어울리는 숏폼 배경음악과 BPM을 자동 추천하고, 내장 플레이어로 즉시 소리를 재생해 분위기나 박자를 가늠할 수 있습니다.
+          </p>
+          <ul class="feature-bullets">
+            <li>• 카페·디저트, 음식점·배달, 뷰티·네일 등 업종·톤 맞춤 추천</li>
+            <li>• 스튜디오와 BGM 탭에서 원클릭 미리듣기 및 정지 제어</li>
+          </ul>
         </div>
+
         <div class="feature-card">
-          <div class="feature-icon">💬</div>
-          <div class="feature-title">AI 고객 리뷰 응대</div>
-          <p class="feature-desc">네이버·배달앱·당근 리뷰를 분석해 정중한 사장님 답글 초안을 즉시 작성합니다.</p>
+          <div class="feature-top">
+            <div class="feature-icon">🗓️</div>
+            <span class="feature-chip">일정 & 리뷰 관리</span>
+          </div>
+          <div class="feature-title">마케팅 캘린더 & AI 고객 리뷰 답글</div>
+          <p class="feature-desc">
+            만든 콘티를 날짜별로 예약·발행 관리하고, 네이버·배달앱·인스타그램 고객 리뷰에 맞는 사장님 답글 초안을 AI로 빠르게 작성할 수 있습니다.
+          </p>
+          <ul class="feature-bullets">
+            <li>• '예약됨 ↔ 발행완료' 상태 원클릭 전환 및 일정 정렬</li>
+            <li>• 긍정·아쉬움 리뷰 톤에 맞춘 정중한 답글 초안 생성 및 저장</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 하단 무료 체험 유도 배너 -->
+    <!-- 작동 방식 & 워크스페이스 미리보기 -->
+    <section id="workflow" class="workflow-box">
+      <div class="section-head" style="margin-bottom: 22px;">
+        <span class="section-tag">HOW IT WORKS</span>
+        <h2 class="section-title">3단계로 끝나는 셀프 마케팅 흐름</h2>
+        <p class="section-sub">
+          아이디어 구상부터 촬영 준비, 일정·리뷰 정리까지 대시보드 한 곳에서 자연스럽게 이어집니다.
+        </p>
+      </div>
+
+      <div class="steps-row">
+        <div class="step-card">
+          <div class="step-num">STEP 01</div>
+          <div class="step-title">콘티와 BGM 생성</div>
+          <p class="step-desc">키워드와 톤을 고르면 10초 컷 구성, 카피, 해시태그, 추천 BGM이 한 번에 만들어집니다.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 02</div>
+          <div class="step-title">AR 3x3 가이드로 촬영</div>
+          <p class="step-desc">자막과 안전영역을 보며 9:16 구도로 촬영하거나 10초 쇼츠 영상을 녹화·저장합니다.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">STEP 03</div>
+          <div class="step-title">캘린더 예약 & 리뷰 답글</div>
+          <p class="step-desc">발행 일정을 관리하고 고객 후기마다 맞춤 AI 답글 초안을 만들어 매장을 운영합니다.</p>
+        </div>
+      </div>
+
+      <div class="preview-window">
+        <div class="preview-head">
+          <div class="window-dots">
+            <span class="w-dot"></span>
+            <span class="w-dot"></span>
+            <span class="w-dot"></span>
+            <span style="font-size: 13px; font-weight: 700; margin-left: 6px;">대시보드 워크스페이스 구성 미리보기</span>
+          </div>
+          <span class="live-pill">● 콘티 · AR촬영 · BGM · 캘린더 · 리뷰 통합</span>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card">
+            <div style="font-size: 11.5px; font-weight: 800; color: #be185d; margin-bottom: 6px;">🪄 숏폼 콘티 예시</div>
+            <div style="font-size: 14.5px; font-weight: 800; margin-bottom: 6px;">
+              [카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티
+            </div>
+            <div class="cut-strip">
+              <div class="cut-chip">
+                <strong>0~3초 (훅)</strong>
+                탑뷰 컵 붓기 + 빗소리 컷
+              </div>
+              <div class="cut-chip">
+                <strong>3~7초 (본문)</strong>
+                라떼 층·질감 클로즈업
+              </div>
+              <div class="cut-chip">
+                <strong>7~10초 (CTA)</strong>
+                1+1 혜택 시간·위치 자막
+              </div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">
+              추천 BGM: <strong style="color: var(--text-dark);">Rainy Cafe Lo-Fi (88 BPM)</strong> · 예상 3초 훅 유지율 <strong style="color: #059669;">79.8%</strong>
+            </div>
+          </div>
+
+          <div class="preview-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="font-size: 11.5px; font-weight: 800; color: #be185d; margin-bottom: 6px;">💬 AI 리뷰 답글 예시</div>
+              <div style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
+                "릴스 보고 찾아왔는데 크림 라떼가 정말 고소하고 매장 분위기도 좋아요!"
+              </div>
+              <div style="background: var(--pink-light); border: 1px solid var(--pink-border); border-radius: 12px; padding: 11px; font-size: 12px; color: #be185d; line-height: 1.5;">
+                지은님, 숏폼 영상 보고 방문해 주셔서 감사합니다! 다음에도 기분 좋은 경험 드리겠습니다 :)
+              </div>
+            </div>
+            <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
+              <a href="dashboard.html?mode=trial" class="btn-primary" style="font-size: 12.5px; padding: 9px 14px;">
+                대시보드에서 체험하기 →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 CTA 섹션 -->
     <section id="start" class="cta-banner">
-      <h2 style="font-size: 23px; font-weight: 800; margin-bottom: 8px;">지금 바로 우리 매장 첫 숏폼 콘티를 만들어 보세요</h2>
+      <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">지금 바로 우리 매장 첫 숏폼을 만들어 보세요</h2>
       <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">
-        별도 설치 없이 PC와 스마트폰 브라우저에서 즉시 무료 체험할 수 있습니다.
+        사장님 계정으로 로그인하거나, 회원가입 없이 무료 체험으로 모든 기능을 바로 확인해 보세요.
       </p>
       <div class="hero-cta-row">
-        <a href="dashboard.html?mode=trial" class="btn-primary" style="padding: 12px 24px; font-size: 14.5px;">
+        <a href="dashboard.html?mode=trial" class="btn-primary" style="padding: 12px 22px; font-size: 14px;">
           무료 체험하기 →
         </a>
-        <button type="button" class="btn-qr" style="padding: 12px 18px; font-size: 14px;" onclick="openQrModal()">
-          📱 QR 코드로 모바일 열기
+        <button type="button" class="btn-outline" style="padding: 12px 18px; font-size: 14px;" id="btnOpenLoginBottom">
+          사장님 로그인
+        </button>
+        <button type="button" class="btn-qr" style="padding: 12px 16px; font-size: 14px;" onclick="openQrModal()">
+          📱 QR 코드 열기
         </button>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    숏폼온 AI · 소상공인을 위한 AI 데이터 기반 셀프 마케팅 솔루션
+    숏폼온 AI (shortform-on) · 소상공인을 위한 AI 데이터 기반 셀프 마케팅 플랫폼
   </footer>
+
+  <!-- 사장님 로그인 모달 -->
+  <div class="modal-backdrop" id="loginModal" onclick="if (event.target === this) closeLoginModal()">
+    <div class="modal-card">
+      <div style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">🔐 사장님 워크스페이스 로그인</div>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px;">
+        매장 이름과 이메일을 입력하면 맞춤 프로필이 저장된 상태로 대시보드에 바로 입장합니다.
+      </p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label class="field-label" for="loginStoreName">매장 / 브랜드 이름</label>
+          <input type="text" class="control" id="loginStoreName" placeholder="예: 전포 로스터리 카페" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="loginEmail">이메일 또는 아이디</label>
+          <input type="text" class="control" id="loginEmail" placeholder="owner@shortform-on.kr" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="loginCategory">대표 업종</label>
+          <select class="control" id="loginCategory">
+            <option value="카페·디저트">카페·디저트</option>
+            <option value="음식점·배달">음식점·배달</option>
+            <option value="뷰티·네일">뷰티·네일</option>
+            <option value="공방·클래스">공방·클래스</option>
+            <option value="헬스·필라테스">헬스·필라테스</option>
+          </select>
+        </div>
+
+        <div class="modal-actions" style="justify-content: flex-end; margin-top: 18px;">
+          <button type="button" class="btn-outline" onclick="closeLoginModal()">취소</button>
+          <button type="submit" class="btn-primary">로그인 후 대시보드 이동 →</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- QR 코드 모달 -->
   <div class="modal-backdrop" id="qrModal" onclick="if (event.target === this) closeQrModal()">
-    <div class="modal-card">
+    <div class="modal-card" style="text-align: center;">
       <div style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">📱 스마트폰으로 바로 접속하기</div>
       <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
         휴대폰 기본 카메라로 스캔하면 <strong>숏폼온 AI 대시보드</strong>로 바로 연결됩니다.
@@ -702,14 +945,81 @@
       </div>
       <div class="qr-url" id="qrUrlText"></div>
       <div class="modal-actions">
-        <button type="button" class="btn-trial" style="padding: 9px 13px; font-size: 12.5px;" onclick="copyQrUrl()">주소 복사</button>
-        <button type="button" class="btn-trial" style="padding: 9px 13px; font-size: 12.5px;" onclick="downloadQrPng()">QR 저장</button>
+        <button type="button" class="btn-outline" style="padding: 9px 13px; font-size: 12.5px;" onclick="copyQrUrl()">주소 복사</button>
+        <button type="button" class="btn-outline" style="padding: 9px 13px; font-size: 12.5px;" onclick="downloadQrPng()">QR 저장</button>
         <button type="button" class="btn-primary" style="padding: 9px 15px;" onclick="closeQrModal()">닫기</button>
       </div>
     </div>
   </div>
 
   <script>
+    const LOGIN_STORAGE_KEY = 'shortform_on_owner_session';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderLoginState();
+
+      ['btnOpenLoginTop', 'btnOpenLoginHero', 'btnOpenLoginBottom'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openLoginModal);
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', handleLoginSubmit);
+      document.getElementById('btnLogout').addEventListener('click', handleLogout);
+    });
+
+    function openLoginModal() {
+      const saved = getSavedSession();
+      if (saved) {
+        document.getElementById('loginStoreName').value = saved.storeName || '';
+        document.getElementById('loginEmail').value = saved.email || '';
+        document.getElementById('loginCategory').value = saved.category || '카페·디저트';
+      }
+      document.getElementById('loginModal').classList.add('open');
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('open');
+    }
+
+    function getSavedSession() {
+      try {
+        return JSON.parse(localStorage.getItem(LOGIN_STORAGE_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const storeName = document.getElementById('loginStoreName').value.trim();
+      const email = document.getElementById('loginEmail').value.trim();
+      const category = document.getElementById('loginCategory').value;
+      if (!storeName || !email) return;
+
+      const session = { storeName, email, category, loggedInAt: Date.now() };
+      localStorage.setItem(LOGIN_STORAGE_KEY, JSON.stringify(session));
+      renderLoginState();
+      closeLoginModal();
+      window.location.href = 'dashboard.html';
+    }
+
+    function handleLogout() {
+      localStorage.removeItem(LOGIN_STORAGE_KEY);
+      renderLoginState();
+    }
+
+    function renderLoginState() {
+      const pill = document.getElementById('loggedUserPill');
+      const text = document.getElementById('loggedUserText');
+      const saved = getSavedSession();
+      if (saved && saved.storeName) {
+        text.textContent = `🏪 ${saved.storeName} (${saved.category}) 로그인됨`;
+        pill.classList.add('show');
+      } else {
+        pill.classList.remove('show');
+      }
+    }
+
     function getDashboardUrl() {
       return new URL('dashboard.html', window.location.href).href;
     }
@@ -723,19 +1033,18 @@
       if (typeof window.QRCode === 'function') {
         new window.QRCode(box, {
           text: url,
-          width: 188,
-          height: 188,
+          width: 184,
+          height: 184,
           colorDark: '#292524',
           colorLight: '#fffaf5',
           correctLevel: window.QRCode.CorrectLevel.H
         });
       } else {
-        // 외부 스크립트 차단/지연 시 즉시 대체 QR 이미지 표시
         const img = document.createElement('img');
         img.alt = '대시보드 접속 QR 코드';
-        img.width = 188;
-        img.height = 188;
-        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=188x188&color=292524&bgcolor=fffaf5&data=' + encodeURIComponent(url);
+        img.width = 184;
+        img.height = 184;
+        img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=184x184&color=292524&bgcolor=fffaf5&data=' + encodeURIComponent(url);
         box.appendChild(img);
       }
 
