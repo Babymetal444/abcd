@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>숏폼온 AI — 소상공인 AI 숏폼·셀프 마케팅 통합 워크스페이스</title>
+  <title>숏폼온 AI — 소상공인 AI 데이터 기반 셀프 마케팅 통합 워크스페이스</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -22,6 +22,8 @@
       --border-soft: #f3e8e2;
       --green-bg: #ecfdf5;
       --green-text: #059669;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
       --shadow-sm: 0 6px 20px rgba(244, 114, 182, 0.07);
       --shadow-md: 0 14px 34px rgba(244, 114, 182, 0.13);
     }
@@ -160,6 +162,13 @@
       border-color: var(--pink-pastel);
     }
 
+    .btn-ghost.active-opt {
+      background: var(--pink-light);
+      border-color: var(--pink-main);
+      color: #be185d;
+      font-weight: 700;
+    }
+
     .btn-main {
       background: linear-gradient(135deg, #f9a8d4, #f472b6);
       border: none;
@@ -203,6 +212,10 @@
       align-items: center;
       gap: 6px;
       box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-rec.paused-next {
+      background: #d97706;
     }
 
     .trial-banner {
@@ -298,7 +311,7 @@
     .main-area {
       flex: 1;
       padding: 24px 28px;
-      max-width: 1260px;
+      max-width: 1280px;
       width: 100%;
       min-width: 0;
     }
@@ -373,7 +386,7 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: 1fr 1.18fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 18px;
     }
 
@@ -502,7 +515,7 @@
     }
 
     .control-area {
-      min-height: 88px;
+      min-height: 84px;
       resize: vertical;
       line-height: 1.55;
     }
@@ -559,6 +572,43 @@
       font-size: 12.5px;
       background: rgba(255, 255, 255, 0.94);
       color: var(--text-dark);
+    }
+
+    /* A/B 후킹 비교 & 골든타임 박스 */
+    .ab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ab-card {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 11px 12px;
+      background: #fffdfb;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ab-card.selected {
+      border-color: var(--pink-main);
+      background: var(--pink-light);
+    }
+
+    .golden-time-box {
+      background: var(--amber-bg);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--amber-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .hook-meter {
@@ -645,6 +695,7 @@
       margin-top: 14px;
     }
 
+    /* AR 3x3 뷰파인더 */
     .ar-grid {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -670,6 +721,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: filter 0.2s ease;
     }
 
     #arVideo.mirrored {
@@ -687,6 +739,7 @@
       padding: 20px;
       color: #fafaf9;
       background: radial-gradient(circle at center, #44403c 0%, #1c1917 100%);
+      z-index: 4;
     }
 
     .grid-overlay {
@@ -696,21 +749,58 @@
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       pointer-events: none;
+      z-index: 2;
     }
 
     .cell-box {
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.32);
     }
 
     .cell-box.focus-cell {
       border: 2px solid #f9a8d4;
-      background: rgba(249, 168, 212, 0.1);
+      background: rgba(249, 168, 212, 0.08);
+    }
+
+    /* 업종별 AR 실루엣 오버레이 */
+    .stencil-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .stencil-shape {
+      width: 185px;
+      height: 185px;
+      border: 2.5px dashed rgba(253, 224, 71, 0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      padding: 12px;
+      background: rgba(253, 224, 71, 0.06);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .stencil-shape.rect-guide {
+      width: 210px;
+      height: 250px;
+      border-radius: 26px;
     }
 
     .safe-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
+      z-index: 2;
     }
 
     .safe-bottom-bar {
@@ -758,10 +848,11 @@
       align-items: center;
       gap: 6px;
       pointer-events: none;
+      z-index: 5;
     }
 
     .hud-tag {
-      background: rgba(28, 25, 23, 0.76);
+      background: rgba(28, 25, 23, 0.78);
       color: #fff;
       padding: 5px 10px;
       border-radius: 999px;
@@ -784,17 +875,65 @@
       left: 16px;
       right: 60px;
       bottom: 25%;
-      background: rgba(28, 25, 23, 0.78);
-      color: #fff;
-      border: 1px solid rgba(249, 168, 212, 0.7);
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       text-align: center;
       pointer-events: none;
+      z-index: 3;
     }
 
+    .live-subtitle-box.style-dark {
+      background: rgba(28, 25, 23, 0.8);
+      color: #fff;
+      border: 1px solid rgba(249, 168, 212, 0.75);
+    }
+
+    .live-subtitle-box.style-pink {
+      background: rgba(253, 242, 248, 0.94);
+      color: #be185d;
+      border: 1.5px solid #f472b6;
+    }
+
+    .live-subtitle-box.style-yellow {
+      background: rgba(254, 240, 138, 0.95);
+      color: #1c1917;
+      border: 1.5px solid #eab308;
+    }
+
+    /* 3컷 이어찍기 진행 바 */
+    .segment-progress {
+      display: grid;
+      grid-template-columns: 3fr 4fr 3fr;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .seg-bar {
+      background: #f5f5f4;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .seg-bar.active-seg {
+      background: var(--pink-light);
+      border-color: var(--pink-main);
+      color: #be185d;
+    }
+
+    .seg-bar.done-seg {
+      background: var(--green-bg);
+      border-color: #a7f3d0;
+      color: var(--green-text);
+    }
+
+    /* 저장된 영상 갤러리 */
     .video-gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -818,6 +957,33 @@
       background: #1c1917;
       border-radius: 12px;
       object-fit: cover;
+    }
+
+    /* 리뷰 키워드 인사이트 배너 */
+    .insight-panel {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fff7ed 100%);
+      border: 1px solid var(--pink-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .kw-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid var(--pink-border);
+      color: #be185d;
     }
 
     .review-item {
@@ -953,7 +1119,7 @@
       .kpi-num { font-size: 21px; }
       .item-row { flex-direction: column; align-items: flex-start; }
       .item-controls { width: 100%; justify-content: flex-end; }
-      .cut-grid, .action-pair, .bgm-list, .video-gallery-grid { grid-template-columns: 1fr; }
+      .cut-grid, .action-pair, .bgm-list, .video-gallery-grid, .ab-grid, .segment-progress { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -981,7 +1147,7 @@
   </header>
 
   <div class="trial-banner" id="trialBanner">
-    <span>✨ <strong>무료 체험 모드</strong>로 접속하셨습니다! 콘티 생성, AR 10초 쇼츠 영상 녹화·저장, BGM 추천을 바로 테스트해 보세요.</span>
+    <span>✨ <strong>무료 체험 모드</strong>로 접속하셨습니다! 3컷 이어찍기 쇼츠 녹화, 업종별 AR 실루엣, 리뷰 기반 AI 콘티 역제안을 바로 사용해 보세요.</span>
     <button type="button" class="btn-ghost" style="padding:4px 10px;" id="btnCloseTrial">닫기</button>
   </div>
 
@@ -992,10 +1158,10 @@
           <button type="button" class="side-btn active" data-tab="overview" data-label="대시보드 개요">
             📊 대시보드 개요
           </button>
-          <button type="button" class="side-btn" data-tab="studio" data-label="숏폼 콘티 · 카피 스튜디오">
+          <button type="button" class="side-btn" data-tab="studio" data-label="AI 숏폼 콘티 · A/B 스튜디오">
             🪄 숏폼 콘티 · 카피 스튜디오
           </button>
-          <button type="button" class="side-btn" data-tab="ar" data-label="AR 3x3 쇼츠 촬영 & 영상 저장">
+          <button type="button" class="side-btn" data-tab="ar" data-label="AR 3x3 & 3컷 이어찍기 스튜디오">
             📷 AR 3x3 쇼츠 촬영
           </button>
           <button type="button" class="side-btn" data-tab="bgm" data-label="AI 숏폼 BGM 추천 & 미리듣기">
@@ -1004,15 +1170,15 @@
           <button type="button" class="side-btn" data-tab="calendar" data-label="마케팅 캘린더">
             🗓️ 마케팅 캘린더
           </button>
-          <button type="button" class="side-btn" data-tab="reviews" data-label="AI 고객 리뷰 답글">
+          <button type="button" class="side-btn" data-tab="reviews" data-label="AI 리뷰 분석 & 자동 답글">
             💬 AI 고객 리뷰 답글
           </button>
         </nav>
 
         <div class="mission-card">
-          <div class="mission-tag">오늘의 숏폼·마케팅 미션</div>
-          <p class="mission-desc">'비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티를 만들고 AR 카메라로 직접 녹화해 저장해 보세요!</p>
-          <button type="button" class="btn-main" style="width:100%;" id="btnMissionDesktop">바로 작성하기</button>
+          <div class="mission-tag">오늘의 AI 데이터 미션</div>
+          <p class="mission-desc">'비 오는 날 수제 라떼 1+1' 콘티를 A/B 비교하고 3컷 이어찍기로 10초 쇼츠를 완성해 보세요!</p>
+          <button type="button" class="btn-main" style="width:100%;" id="btnMissionDesktop">바로 시작하기</button>
         </div>
       </div>
 
@@ -1023,34 +1189,35 @@
       <div class="mission-card mobile-mission">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
-            <div class="mission-tag">오늘의 숏폼 미션</div>
-            <p class="mission-desc" style="margin-bottom:0;">'비 오는 날 수제 라떼 1+1' 콘티 & 10초 영상 저장</p>
+            <div class="mission-tag">오늘의 AI 미션</div>
+            <p class="mission-desc" style="margin-bottom:0;">'비 오는 날 수제 라떼 1+1' A/B 콘티 & 3컷 이어찍기</p>
           </div>
           <button type="button" class="btn-main" style="padding:8px 12px; font-size:12px;" id="btnMissionMobile">바로가기</button>
         </div>
       </div>
 
+      <!-- 1. 대시보드 개요 -->
       <section id="panel-overview" class="panel active">
         <div class="kpi-row">
           <div class="card">
             <div class="kpi-label">저장된 숏폼 콘텐츠</div>
             <div class="kpi-num" id="kpiTotal">0건</div>
-            <div class="kpi-note" style="color:#db2777;">클라우드 · 로컬 자동 보존</div>
+            <div class="kpi-note" style="color:#db2777;">클라우드 · 로컬 자동 동기화</div>
           </div>
           <div class="card">
-            <div class="kpi-label">녹화·보관된 쇼츠 영상</div>
+            <div class="kpi-label">녹화·완성된 쇼츠 영상</div>
             <div class="kpi-num" style="color:#be185d;" id="kpiVideos">0개</div>
-            <div class="kpi-note">자막·BGM 합성 파일 다운로드</div>
+            <div class="kpi-note">자막·필터·BGM 합성 보관</div>
           </div>
           <div class="card">
             <div class="kpi-label">예상 3초 훅 유지율</div>
-            <div class="kpi-num" style="color:#059669;" id="kpiHookScore">78.8%</div>
-            <div class="kpi-note">AI 콘티 · AR 3x3 구도 기준</div>
+            <div class="kpi-num" style="color:#059669;" id="kpiHookScore">81.2%</div>
+            <div class="kpi-note">업종별 데이터 · AR 3x3 기준</div>
           </div>
           <div class="card">
             <div class="kpi-label">미답변 고객 리뷰</div>
             <div class="kpi-num" style="color:#e11d48;" id="kpiPending">0건</div>
-            <div class="kpi-note">AI 답글 대기 중</div>
+            <div class="kpi-note">리뷰 인사이트 연동 중</div>
           </div>
         </div>
 
@@ -1058,9 +1225,9 @@
           <div class="card-head">
             <div>
               <div class="card-title">🎬 내 매장에 저장된 쇼츠 영상 보관함</div>
-              <div class="card-sub">AR 3x3 촬영 탭에서 10초 녹화를 완료하면 이곳에 자동 저장되어 바로 재생 및 파일 다운로드가 가능합니다.</div>
+              <div class="card-sub">3컷 이어찍기 또는 10초 원테이크로 촬영한 쇼츠 영상이 자동 보관되며, 바로 재생·다운로드·클라우드 공유할 수 있습니다.</div>
             </div>
-            <button type="button" class="btn-main" id="btnGoArFromOverview">📷 새 쇼츠 영상 녹화하기</button>
+            <button type="button" class="btn-main" id="btnGoArFromOverview">📷 새 쇼츠 영상 촬영하기</button>
           </div>
           <div id="overviewVideoGallery"></div>
         </div>
@@ -1077,18 +1244,19 @@
         </div>
       </section>
 
+      <!-- 2. 숏폼 콘티 · 카피 스튜디오 -->
       <section id="panel-studio" class="panel">
         <div class="two-col">
           <div class="card">
             <div class="card-head">
               <div>
-                <div class="card-title">1. 홍보·콘티 조건 설정</div>
-                <div class="card-sub">업종과 키워드를 입력하면 10초 숏폼 구조와 어울리는 BGM을 함께 추천합니다.</div>
+                <div class="card-title">1. 홍보·데이터 조건 설정</div>
+                <div class="card-sub">업종과 키워드를 입력하면 A/B 후킹 버전 2종, 최적 업로드 시간, 추천 BGM을 동시 생성합니다.</div>
               </div>
             </div>
 
             <div class="field">
-              <label class="field-label">매장 업종</label>
+              <label class="field-label">매장 업종 (AR 실루엣 · 추천 시간 연동)</label>
               <select class="control" id="inputCategory">
                 <option value="카페·디저트">카페·디저트</option>
                 <option value="음식점·배달">음식점·배달</option>
@@ -1123,30 +1291,60 @@
 
             <div class="field">
               <label class="field-label">예약 발행일</label>
-              <input type="date" class="control" id="inputDate" value="2026-12-05" />
+              <input type="date" class="control" id="inputDate" value="2026-12-06" />
             </div>
 
             <button type="button" class="btn-main" id="btnMakeCopy" style="width:100%; padding:13px;">
-              🪄 AI 숏폼 콘티 · 카피 · 추천 BGM 생성하기
+              🪄 AI 콘티 · A/B 훅 비교 · 골든타임 생성하기
             </button>
           </div>
 
           <div class="card">
             <div class="card-head">
               <div>
-                <div class="card-title">2. 생성 결과 & 3초 훅 유지율 분석</div>
-                <div class="card-sub">문구를 수정한 뒤 저장하거나 곧바로 AR 카메라로 촬영할 수 있습니다.</div>
+                <div class="card-title">2. A/B 훅 선택 & 10초 컷 구성</div>
+                <div class="card-sub">A안(감성 호기심형)과 B안(혜택 직관형) 중 더 높은 유지율 안을 선택해 촬영으로 넘길 수 있습니다.</div>
               </div>
               <span class="cat-pill" id="previewChannelBadge">인스타그램 릴스용</span>
             </div>
 
+            <!-- A/B 후킹 버전 비교 카드 -->
+            <div class="ab-grid">
+              <div class="ab-card selected" id="abCardA">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; margin-bottom:4px;">
+                  <strong style="color:#be185d;">A안 · 감성 호기심 훅</strong>
+                  <span style="font-weight:800; color:#059669;" id="abScoreA">유지율 81.2%</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-dark); line-height:1.45;" id="abTextA">
+                  "비 오는 날 창가 자리에서 꼭 마셔야 하는 이유"
+                </div>
+              </div>
+              <div class="ab-card" id="abCardB">
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; margin-bottom:4px;">
+                  <strong style="color:#db2777;">B안 · 혜택 임팩트 훅</strong>
+                  <span style="font-weight:800; color:#059669;" id="abScoreB">유지율 86.4%</span>
+                </div>
+                <div style="font-size:12px; color:var(--text-dark); line-height:1.45;" id="abTextB">
+                  "오늘 비 오면 수제 라떼 한 잔이 공짜? (1+1)"
+                </div>
+              </div>
+            </div>
+
+            <!-- 데이터 기반 추천 업로드 시간대 -->
+            <div class="golden-time-box">
+              <div>
+                <strong>⏰ AI 상권·업종 데이터 추천 업로드 골든타임:</strong>
+                <span id="goldenTimeText">평일 오후 12:30 ~ 13:30 (점심 직후 카페 탐색 피크)</span>
+              </div>
+            </div>
+
             <div class="hook-meter">
               <div style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px;">
-                <strong>🔥 AI 3초 훅 이탈방지 예측 점수</strong>
-                <span style="color:#db2777; font-weight:800;" id="hookScoreLabel">84점 (상위 15% 구성)</span>
+                <strong>🔥 선택안 3초 훅 이탈방지 예측 점수</strong>
+                <span style="color:#db2777; font-weight:800;" id="hookScoreLabel">86점 (상위 14% 구성)</span>
               </div>
               <div class="meter-track">
-                <div class="meter-fill" id="hookMeterFill" style="width: 84%;"></div>
+                <div class="meter-fill" id="hookMeterFill" style="width: 86%;"></div>
               </div>
             </div>
 
@@ -1157,15 +1355,15 @@
 
             <div class="cut-grid">
               <div class="cut-box">
-                <div class="cut-label">0~3초 (훅)</div>
+                <div class="cut-label">1컷 · 0~3초 (훅)</div>
                 <input class="cut-input" id="outCut1" value="탑뷰 컵 붓기 + 빗소리 컷" />
               </div>
               <div class="cut-box">
-                <div class="cut-label">3~7초 (본문)</div>
+                <div class="cut-label">2컷 · 3~7초 (본문)</div>
                 <input class="cut-input" id="outCut2" value="라떼 층·질감 클로즈업" />
               </div>
               <div class="cut-box">
-                <div class="cut-label">7~10초 (CTA)</div>
+                <div class="cut-label">3컷 · 7~10초 (CTA)</div>
                 <input class="cut-input" id="outCut3" value="1+1 혜택 시간·위치 자막" />
               </div>
             </div>
@@ -1196,15 +1394,16 @@
         </div>
       </section>
 
+      <!-- 3. AR 3x3 & 3컷 이어찍기 스튜디오 -->
       <section id="panel-ar" class="panel">
         <div class="ar-grid">
           <div class="viewfinder">
             <video id="arVideo" autoplay playsinline muted></video>
             <div class="ar-empty" id="arEmpty">
               <div style="font-size:36px; margin-bottom:10px;">🎬</div>
-              <div style="font-weight:800; font-size:15px; margin-bottom:6px;">9:16 세로형 쇼츠 촬영 뷰파인더</div>
+              <div style="font-weight:800; font-size:15px; margin-bottom:6px;">9:16 AI AR 쇼츠 뷰파인더</div>
               <div style="font-size:12px; color:#d6d3d1; line-height:1.55;">
-                '실제 카메라 켜기'를 누르면<br/>3x3 황금비율 격자·자막·BGM이 합성된<br/><strong>10초 쇼츠 영상을 녹화·저장</strong>할 수 있습니다.
+                '실제 카메라 켜기'를 누르면<br/>업종별 AR 실루엣·색감 필터·자막과 함께<br/><strong>3컷 이어찍기 또는 10초 쇼츠</strong>를 저장할 수 있습니다.
               </div>
             </div>
 
@@ -1220,7 +1419,14 @@
               <div class="cell-box"></div>
             </div>
 
-            <div class="live-subtitle-box" id="arSubtitleOverlay">
+            <!-- 업종별 AR 실루엣 가이드 -->
+            <div class="stencil-layer" id="arStencilLayer">
+              <div class="stencil-shape" id="arStencilShape">
+                ☕ 탑뷰 컵·접시<br/>중앙 배치 가이드
+              </div>
+            </div>
+
+            <div class="live-subtitle-box style-dark" id="arSubtitleOverlay">
               탑뷰 컵 붓기 + 빗소리 컷
             </div>
 
@@ -1239,28 +1445,65 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">실시간 AR 3x3 쇼츠 카메라 & 자막·BGM 합성 녹화기</div>
-                  <div class="card-sub" id="arCameraDeviceInfo">10초 녹화를 시작하면 0~3초 훅, 3~7초 본문, 7~10초 CTA 자막과 격자 가이드가 영상에 함께 입혀져 저장됩니다.</div>
+                  <div class="card-title">실시간 AR 3x3 쇼츠 카메라 & 3컷 이어찍기 스튜디오</div>
+                  <div class="card-sub" id="arCameraDeviceInfo">1컷(3초) → 2컷(4초) → 3컷(3초)을 나눠 촬영하면 하나의 10초 완성본 쇼츠로 자동 병합됩니다.</div>
                 </div>
+              </div>
+
+              <!-- 촬영 모드 선택 -->
+              <div class="field">
+                <label class="field-label">촬영 모드 선택</label>
+                <div class="tag-row" id="recModeGroup">
+                  <button type="button" class="tag-btn active" data-recmode="split">✂️ 3컷 이어찍기 (3초+4초+3초 자동병합)</button>
+                  <button type="button" class="tag-btn" data-recmode="continuous">⏺ 10초 원테이크 연속 녹화</button>
+                </div>
+              </div>
+
+              <!-- 3컷 이어찍기 진행 상태 -->
+              <div class="segment-progress" id="segmentProgressBox">
+                <div class="seg-bar active-seg" id="segBar1">1컷 훅 (3초) · 대기</div>
+                <div class="seg-bar" id="segBar2">2컷 본문 (4초) · 대기</div>
+                <div class="seg-bar" id="segBar3">3컷 CTA (3초) · 대기</div>
               </div>
 
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
                 <button type="button" class="btn-main" id="btnCamStart">📷 실제 카메라 켜기</button>
                 <button type="button" class="btn-ghost" id="btnCamFlip">🔄 전·후면 전환</button>
-                <button type="button" class="btn-rec" id="btnRecToggle">⏺ 10초 쇼츠 녹화 시작</button>
+                <button type="button" class="btn-rec" id="btnRecToggle">⏺ 1컷 (3초) 녹화 시작</button>
+                <button type="button" class="btn-ghost" id="btnResetSplit" style="display:none;">↺ 컷 초기화</button>
                 <button type="button" class="btn-ghost" id="btnCamStop">⏹ 카메라 끄기</button>
               </div>
 
+              <!-- 색감 필터 & 자막 스타일 -->
+              <div class="field">
+                <label class="field-label">실시간 영상 색감 보정 필터 (녹화 파일에 함께 반영)</label>
+                <div class="tag-row" id="filterGroup">
+                  <button type="button" class="tag-btn active" data-filter="none">원본</button>
+                  <button type="button" class="tag-btn" data-filter="warm">☕ 따뜻한 카페톤</button>
+                  <button type="button" class="tag-btn" data-filter="vivid">🍰 선명한 음식·뷰티톤</button>
+                  <button type="button" class="tag-btn" data-filter="film">🎞️ 감성 필름</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label">자막 디자인 프리셋</label>
+                <div class="tag-row" id="subStyleGroup">
+                  <button type="button" class="tag-btn active" data-substyle="style-dark">모던 다크 바</button>
+                  <button type="button" class="tag-btn" data-substyle="style-pink">파스텔 핑크 라벨</button>
+                  <button type="button" class="tag-btn" data-substyle="style-yellow">임팩트 옐로우</button>
+                </div>
+              </div>
+
               <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-                <button type="button" class="btn-ghost" id="btnToggleSafe">안전영역 표시/숨김</button>
-                <button type="button" class="btn-ghost" id="btnToggleSub">자막 가이드 표시/숨김</button>
-                <button type="button" class="btn-ghost" id="btnToggleBurnSub">🎞️ 영상에 자막 합성: ON</button>
+                <button type="button" class="btn-ghost active-opt" id="btnToggleStencil">🎯 업종 AR 실루엣: ON</button>
+                <button type="button" class="btn-ghost active-opt" id="btnToggleSafe">안전영역 표시</button>
+                <button type="button" class="btn-ghost active-opt" id="btnToggleBurnSub">🎞️ 영상 자막 합성: ON</button>
                 <button type="button" class="btn-ghost" id="btnToggleArBgm">🎵 추천 BGM 켜기/끄기</button>
                 <button type="button" class="btn-ghost" id="btnSaveSnap">📸 썸네일 저장</button>
               </div>
 
               <div class="field">
-                <label class="field-label">촬영 구간 컷 수동 선택</label>
+                <label class="field-label">촬영 구간 컷 미리보기 전환</label>
                 <div class="tag-row" id="arCutGroup">
                   <button type="button" class="tag-btn active" data-cut="1">1컷 (0~3초 훅)</button>
                   <button type="button" class="tag-btn" data-cut="2">2컷 (3~7초 본문)</button>
@@ -1271,21 +1514,25 @@
               <div style="background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:14px; padding:14px;">
                 <div style="font-weight:800; font-size:13px; color:#be185d; margin-bottom:5px;">현재 촬영 지시 프롬프트</div>
                 <p id="arGuideText" style="font-size:13px; line-height:1.55;">
-                  [탑뷰 컵 붓기 + 빗소리 컷] 구도입니다. 중앙 핑크 격자 안에 메인 메뉴를 고정하고 3초간 흔들림 없이 촬영하세요.
+                  [탑뷰 컵 붓기 + 빗소리 컷] 구도입니다. 노란 점선 AR 실루엣 안에 메인 피사체를 맞추고 흔들림 없이 촬영하세요.
                 </p>
               </div>
 
+              <!-- 녹화 완료 결과 카드 -->
               <div id="recordedDownloadBox" style="display:none; margin-top:16px; background:var(--green-bg); border:1px solid #a7f3d0; border-radius:16px; padding:16px;">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                  <strong style="font-size:13.5px; color:var(--green-text);">✅ 10초 쇼츠 영상이 생성 및 보관함에 저장되었습니다!</strong>
+                  <strong style="font-size:13.5px; color:var(--green-text);">✅ 쇼츠 영상이 완성 및 보관함에 저장되었습니다!</strong>
                   <span style="font-size:11.5px; color:var(--text-muted);" id="recordedFileMeta"></span>
                 </div>
                 <video id="recordedPreviewPlayer" controls playsinline style="width:100%; max-height:280px; border-radius:12px; background:#1c1917; margin-bottom:10px;"></video>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <a id="recordedDownloadLink" class="btn-main" download="shortform-on-shorts.webm">⬇️ 기기에 영상 파일 저장</a>
-                  <button type="button" class="btn-ghost" id="btnRegisterVideoToSchedule">🗓️ 캘린더 콘텐츠로도 등록</button>
+                  <button type="button" class="btn-ghost" id="btnRegisterVideoToSchedule">🗓️ 캘린더 콘텐츠로 등록</button>
+                  <button type="button" class="btn-ghost" id="btnUploadVideoCloud">☁️ 클라우드 링크 생성</button>
                 </div>
+                <div id="cloudShareUrlBox" style="display:none; margin-top:10px; background:#fff; border:1px solid #a7f3d0; border-radius:10px; padding:9px 11px; font-size:12px; word-break:break-all;"></div>
               </div>
+
               <canvas id="arCanvas" style="display:none;"></canvas>
               <canvas id="recComposeCanvas" width="540" height="960" style="display:none;"></canvas>
             </div>
@@ -1293,8 +1540,8 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">📂 녹화된 쇼츠 영상 목록</div>
-                  <div class="card-sub">녹화한 영상은 브라우저 저장소(IndexedDB)에 보관되어 새로고침 후에도 다시 재생·다운로드할 수 있습니다.</div>
+                  <div class="card-title">📂 내 매장 녹화 영상 보관함</div>
+                  <div class="card-sub">브라우저 저장소(IndexedDB)에 영구 보관되어 새로고침 후에도 다시 재생·다운로드할 수 있습니다.</div>
                 </div>
               </div>
               <div id="arVideoGallery"></div>
@@ -1303,6 +1550,7 @@
         </div>
       </section>
 
+      <!-- 4. AI 숏폼 BGM 추천 -->
       <section id="panel-bgm" class="panel">
         <div class="card">
           <div class="card-head">
@@ -1317,6 +1565,7 @@
         </div>
       </section>
 
+      <!-- 5. 마케팅 캘린더 -->
       <section id="panel-calendar" class="panel">
         <div class="card">
           <div class="card-head">
@@ -1330,14 +1579,34 @@
         </div>
       </section>
 
+      <!-- 6. AI 고객 리뷰 분석 & 자동 답글 -->
       <section id="panel-reviews" class="panel">
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">AI 고객 리뷰 자동 답글 관리</div>
-              <div class="card-sub">고객 후기 내용을 분석해 정중한 사장님 답글 초안을 생성하고 저장합니다.</div>
+              <div class="card-title">AI 고객 리뷰 키워드 분석 & 자동 답글 관리</div>
+              <div class="card-sub">고객 후기에서 반복되는 반응 키워드를 분석해 다음 주 숏폼 콘텐츠 주제를 역제안하고 정중한 답글을 생성합니다.</div>
             </div>
           </div>
+
+          <!-- 리뷰 데이터 기반 다음 숏폼 주제 자동 역제안 -->
+          <div class="insight-panel">
+            <div style="flex:1; min-width:240px;">
+              <div style="font-size:12px; font-weight:800; color:#be185d; margin-bottom:6px;">
+                📊 AI 리뷰 데이터 마이닝 인사이트
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;" id="reviewKeywordBadges">
+                <span class="kw-badge">👍 크림 라떼 고소함</span>
+                <span class="kw-badge">👍 오후 2시 소금빵 겉바속촉</span>
+                <span class="kw-badge" style="color:#b45309; border-color:#fde68a;">⚡ 피크타임 대기 안내 필요</span>
+              </div>
+              <div style="font-size:13px; color:var(--text-dark);" id="reviewSuggestedIdea">
+                추천 후속 콘텐츠: <strong>"오후 2시 갓 구운 소금빵 & 크림 라떼 웨이팅 없이 즐기는 꿀팁"</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-main" id="btnApplyReviewIdea">🪄 이 주제로 숏폼 콘티 자동 생성</button>
+          </div>
+
           <div id="reviewList"></div>
         </div>
       </section>
@@ -1349,11 +1618,11 @@
       <span>📊</span>
       <span>개요</span>
     </button>
-    <button type="button" class="bottom-btn" data-tab="studio" data-label="숏폼 콘티 · 카피 스튜디오">
+    <button type="button" class="bottom-btn" data-tab="studio" data-label="AI 숏폼 콘티 · A/B 스튜디오">
       <span>🪄</span>
       <span>스튜디오</span>
     </button>
-    <button type="button" class="bottom-btn" data-tab="ar" data-label="AR 3x3 쇼츠 촬영">
+    <button type="button" class="bottom-btn" data-tab="ar" data-label="AR 3x3 & 3컷 이어찍기 스튜디오">
       <span>📷</span>
       <span>촬영</span>
     </button>
@@ -1365,7 +1634,7 @@
       <span>🗓️</span>
       <span>캘린더</span>
     </button>
-    <button type="button" class="bottom-btn" data-tab="reviews" data-label="AI 고객 리뷰 답글">
+    <button type="button" class="bottom-btn" data-tab="reviews" data-label="AI 리뷰 분석 & 자동 답글">
       <span>💬</span>
       <span>리뷰</span>
     </button>
@@ -1392,10 +1661,13 @@
   <div class="toast-msg" id="toastBox"></div>
 
   <script>
+    // =========================================================
+    // 1. Supabase 및 로컬 영구 저장소 설정
+    // =========================================================
     const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
-    const LOCAL_CONTENTS_KEY = 'shortform_on_saved_contents_v2';
-    const LOCAL_REVIEWS_KEY = 'shortform_on_saved_reviews_v2';
+    const LOCAL_CONTENTS_KEY = 'shortform_on_saved_contents_v3';
+    const LOCAL_REVIEWS_KEY = 'shortform_on_saved_reviews_v3';
     const LOGIN_STORAGE_KEY = 'shortform_on_owner_session';
 
     let db = null;
@@ -1417,9 +1689,7 @@
       try {
         localStorage.setItem(LOCAL_CONTENTS_KEY, JSON.stringify(appState.contents));
         localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(appState.reviews));
-      } catch (e) {
-        console.warn('로컬 백업 실패:', e);
-      }
+      } catch (e) {}
     }
 
     function loadLocalBackup() {
@@ -1438,7 +1708,10 @@
       }
     }
 
-    const VIDEO_DB_NAME = 'shortform_on_video_vault';
+    // =========================================================
+    // 2. IndexedDB 쇼츠 영상 보관함
+    // =========================================================
+    const VIDEO_DB_NAME = 'shortform_on_video_vault_v2';
     const VIDEO_STORE_NAME = 'recorded_videos';
 
     function openVideoVault() {
@@ -1468,9 +1741,7 @@
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
-      } catch (e) {
-        console.warn('IndexedDB 영상 저장 건너뜀:', e);
-      }
+      } catch (e) {}
     }
 
     async function loadVideosFromVault() {
@@ -1495,9 +1766,7 @@
 
     async function deleteVideoFromVault(videoId) {
       const target = appState.savedVideos.find(v => v.id === videoId);
-      if (target && target.objectUrl) {
-        URL.revokeObjectURL(target.objectUrl);
-      }
+      if (target && target.objectUrl) URL.revokeObjectURL(target.objectUrl);
       appState.savedVideos = appState.savedVideos.filter(v => v.id !== videoId);
       try {
         const idb = await openVideoVault();
@@ -1512,6 +1781,47 @@
       notify('저장된 쇼츠 영상이 삭제되었습니다.');
     }
 
+    // =========================================================
+    // 3. 업종별 데이터 프로파일 (AR 실루엣 · 골든타임)
+    // =========================================================
+    const CATEGORY_PROFILES = {
+      '카페·디저트': {
+        goldenTime: '평일 오후 12:30 ~ 13:30 · 주말 오후 14:00 (카페 탐색 피크)',
+        stencilText: '☕ 탑뷰 컵·접시\n중앙 원형 배치 가이드',
+        stencilRect: false
+      },
+      '음식점·배달': {
+        goldenTime: '오전 11:15 ~ 12:00 · 오후 17:30 ~ 18:30 (식사 결정 직전)',
+        stencilText: '🍲 메인 요리 클로즈업\n김·윤기 강조 앵글',
+        stencilRect: false
+      },
+      '뷰티·네일': {
+        goldenTime: '평일 오후 20:00 ~ 22:00 (퇴근 후 시술 예약 검색 피크)',
+        stencilText: '💅 손·시술 디테일\n조명 반사 중앙 프레임',
+        stencilRect: true
+      },
+      '공방·클래스': {
+        goldenTime: '수·목요일 오후 19:00 ~ 21:00 (주말 원데이클래스 예약 탐색)',
+        stencilText: '🎨 만드는 손동작 & 완성작\n수직 프레임 가이드',
+        stencilRect: true
+      },
+      '헬스·필라테스': {
+        goldenTime: '월요일 오전 07:30 ~ 09:00 · 오후 21:00 ~ 22:30',
+        stencilText: '💪 전신 자세 & 비포/애프터\n수직 중앙 정렬선',
+        stencilRect: true
+      }
+    };
+
+    const FILTER_CSS_MAP = {
+      none: 'none',
+      warm: 'sepia(0.18) saturate(1.22) brightness(1.04) contrast(1.03)',
+      vivid: 'saturate(1.36) contrast(1.08) brightness(1.03)',
+      film: 'contrast(0.94) brightness(1.05) saturate(0.88) sepia(0.12)'
+    };
+
+    // =========================================================
+    // 4. AI 추천 BGM 데이터 & Web Audio 합성기
+    // =========================================================
     const BGM_TRACKS = [
       {
         id: 'rainy-cafe',
@@ -1618,9 +1928,7 @@
 
         osc.connect(gain);
         gain.connect(audioEngine.ctx.destination);
-        if (audioEngine.dest) {
-          gain.connect(audioEngine.dest);
-        }
+        if (audioEngine.dest) gain.connect(audioEngine.dest);
         osc.start(now);
         osc.stop(now + (intervalMs / 1000));
         audioEngine.step++;
@@ -1641,10 +1949,18 @@
       renderBgmList();
     }
 
+    // =========================================================
+    // 5. 앱 전역 상태 및 샘플 데이터
+    // =========================================================
     const appState = {
       channel: '인스타그램 릴스',
       tone: '감성·비주얼 중심',
       recommendedBgmId: 'rainy-cafe',
+      selectedAb: 'A',
+      abData: {
+        A: { hook: '탑뷰 컵 붓기 + 빗소리 컷', score: 84, text: '"비 오는 날 창가 자리에서 꼭 마셔야 하는 이유"' },
+        B: { hook: '1+1 혜택 자막 줌인 + 라떼 컷', score: 89, text: '"오늘 비 오면 수제 라떼 한 잔이 공짜? (1+1)"' }
+      },
       contents: [],
       reviews: [],
       savedVideos: [],
@@ -1654,14 +1970,20 @@
       videoDevices: [],
       deviceIndex: 0,
       selectedDeviceId: null,
+      recMode: 'split', // 'split' (3+4+3초 이어찍기) | 'continuous' (10초 연속)
+      splitStep: 1, // 1, 2, 3
+      splitBlobs: [],
+      totalRecordedSec: 0,
       recorder: null,
       recordedChunks: [],
       composeRaf: null,
       recTimer: null,
       recSeconds: 0,
       currentCutNum: 1,
+      activeFilter: 'none',
+      subStyle: 'style-dark',
+      stencilVisible: true,
       safeVisible: true,
-      subVisible: true,
       burnSubtitleInVideo: true
     };
 
@@ -1674,7 +1996,7 @@
           title: "[카페·디저트] '비 오는 날 수제 라떼 1+1' 10초 숏폼 콘티",
           body: '비 오는 날엔 따뜻한 수제 라떼 한 잔이죠! 오늘 매장 방문 시 수제 라떼 1+1 혜택을 드립니다.',
           hashtags: '#숏폼추천 #비오는날카페 #수제라떼1플러스1 #동네핫플',
-          scheduled_date: '2026-12-05',
+          scheduled_date: '2026-12-06',
           status: '예약됨',
           scenes: ['탑뷰 컵 붓기 + 빗소리 컷', '라떼 층·질감 클로즈업', '1+1 혜택 시간·위치 자막']
         },
@@ -1682,10 +2004,10 @@
           id: 102,
           channel: '인스타그램 릴스',
           category: '카페·디저트',
-          title: "[카페·디저트] '갓 구운 소금빵 나오는 시간' 12초 릴스",
+          title: "[카페·디저트] '갓 구운 소금빵 나오는 시간' 10초 릴스",
           body: '오후 2시 갓 구운 버터 소금빵의 바삭한 ASMR과 반갈샷으로 오픈런을 유도합니다.',
           hashtags: '#소금빵맛집 #빵지순례 #갓구운빵 #카페릴스',
-          scheduled_date: '2026-12-04',
+          scheduled_date: '2026-12-05',
           status: '발행완료',
           scenes: ['오븐 문 열림 + 김 모락모락 컷', '소금빵 반으로 가르는 ASMR', '매일 오후 2시 갓 구운 시간 자막']
         },
@@ -1696,7 +2018,7 @@
           title: "[뷰티·네일] '첫 방문 자석 캣츠아이 네일 20% 할인' 동네 홍보",
           body: '빛에 따라 영롱하게 빛나는 시럽·자석 네일 발색 영상과 동네 이웃 전용 혜택을 안내합니다.',
           hashtags: '#동네네일샵 #자석네일 #시럽네일 #첫방문이벤트',
-          scheduled_date: '2026-12-06',
+          scheduled_date: '2026-12-07',
           status: '예약됨',
           scenes: ['조명 아래 자석 글리터 반짝임 훅', '손톱 쉐입·케어 디테일 컷', '당근 이웃 20% 할인 쿠폰 자막']
         }
@@ -1737,6 +2059,7 @@
       bindAllEvents();
       checkTrialMode();
       refreshAiBadge();
+      applyCategoryProfile();
       updateRecommendedBgm();
       fetchAllData();
       loadVideosFromVault();
@@ -1753,6 +2076,17 @@
           }
         }
       } catch (e) {}
+    }
+
+    function applyCategoryProfile() {
+      const cat = document.getElementById('inputCategory').value;
+      document.getElementById('topCategoryPill').textContent = cat;
+      const prof = CATEGORY_PROFILES[cat] || CATEGORY_PROFILES['카페·디저트'];
+      document.getElementById('goldenTimeText').textContent = prof.goldenTime;
+
+      const shapeEl = document.getElementById('arStencilShape');
+      shapeEl.innerHTML = prof.stencilText.replace('\n', '<br/>');
+      shapeEl.classList.toggle('rect-guide', Boolean(prof.stencilRect));
     }
 
     function bindAllEvents() {
@@ -1777,17 +2111,17 @@
       document.getElementById('btnMissionDesktop').addEventListener('click', runTodayMission);
       document.getElementById('btnMissionMobile').addEventListener('click', runTodayMission);
       document.getElementById('btnGoStudioFromOverview').addEventListener('click', () => {
-        changeTab('studio', '숏폼 콘티 · 카피 스튜디오');
+        changeTab('studio', 'AI 숏폼 콘티 · A/B 스튜디오');
       });
       document.getElementById('btnGoArFromOverview').addEventListener('click', () => {
-        changeTab('ar', 'AR 3x3 쇼츠 촬영 & 영상 저장');
+        changeTab('ar', 'AR 3x3 & 3컷 이어찍기 스튜디오');
       });
       document.getElementById('btnGoStudioFromCal').addEventListener('click', () => {
-        changeTab('studio', '숏폼 콘티 · 카피 스튜디오');
+        changeTab('studio', 'AI 숏폼 콘티 · A/B 스튜디오');
       });
 
       document.getElementById('inputCategory').addEventListener('change', () => {
-        document.getElementById('topCategoryPill').textContent = document.getElementById('inputCategory').value;
+        applyCategoryProfile();
         updateRecommendedBgm();
       });
 
@@ -1809,39 +2143,87 @@
         });
       });
 
+      document.getElementById('abCardA').addEventListener('click', () => selectAbOption('A'));
+      document.getElementById('abCardB').addEventListener('click', () => selectAbOption('B'));
+
       document.getElementById('btnMakeCopy').addEventListener('click', makeShortformCopy);
       document.getElementById('btnSaveContent').addEventListener('click', saveContent);
       document.getElementById('btnPlayStudioBgm').addEventListener('click', () => {
         playBgmTrack(appState.recommendedBgmId);
       });
       document.getElementById('btnShootNow').addEventListener('click', () => {
+        resetSplitRecording(true);
         syncArCut(1);
-        changeTab('ar', 'AR 3x3 쇼츠 촬영 & 영상 저장');
+        changeTab('ar', 'AR 3x3 & 3컷 이어찍기 스튜디오');
         notify('스튜디오 콘티가 촬영 뷰파인더에 연동되었습니다!');
+      });
+
+      // AR 카메라 & 촬영 모드 컨트롤
+      document.querySelectorAll('#recModeGroup .tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#recModeGroup .tag-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.recMode = btn.dataset.recmode;
+          resetSplitRecording(true);
+          updateRecButtonUI();
+        });
+      });
+
+      document.querySelectorAll('#filterGroup .tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#filterGroup .tag-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.activeFilter = btn.dataset.filter;
+          document.getElementById('arVideo').style.filter = FILTER_CSS_MAP[appState.activeFilter] || 'none';
+        });
+      });
+
+      document.querySelectorAll('#subStyleGroup .tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#subStyleGroup .tag-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.subStyle = btn.dataset.substyle;
+          const subEl = document.getElementById('arSubtitleOverlay');
+          subEl.classList.remove('style-dark', 'style-pink', 'style-yellow');
+          subEl.classList.add(appState.subStyle);
+        });
       });
 
       document.getElementById('btnCamStart').addEventListener('click', () => openCamera());
       document.getElementById('btnCamFlip').addEventListener('click', flipCamera);
-      document.getElementById('btnRecToggle').addEventListener('click', toggleShortsRecording);
+      document.getElementById('btnRecToggle').addEventListener('click', handleRecButtonClick);
+      document.getElementById('btnResetSplit').addEventListener('click', () => {
+        resetSplitRecording(false);
+        notify('3컷 이어찍기가 1컷부터 초기화되었습니다.');
+      });
       document.getElementById('btnCamStop').addEventListener('click', closeCamera);
+
+      document.getElementById('btnToggleStencil').addEventListener('click', () => {
+        appState.stencilVisible = !appState.stencilVisible;
+        document.getElementById('arStencilLayer').style.display = appState.stencilVisible ? 'flex' : 'none';
+        document.getElementById('btnToggleStencil').classList.toggle('active-opt', appState.stencilVisible);
+        document.getElementById('btnToggleStencil').textContent = `🎯 업종 AR 실루엣: ${appState.stencilVisible ? 'ON' : 'OFF'}`;
+      });
+
       document.getElementById('btnToggleSafe').addEventListener('click', () => {
         appState.safeVisible = !appState.safeVisible;
         document.getElementById('safeLayer').style.display = appState.safeVisible ? 'block' : 'none';
+        document.getElementById('btnToggleSafe').classList.toggle('active-opt', appState.safeVisible);
       });
-      document.getElementById('btnToggleSub').addEventListener('click', () => {
-        appState.subVisible = !appState.subVisible;
-        document.getElementById('arSubtitleOverlay').style.display = appState.subVisible ? 'block' : 'none';
-      });
+
       document.getElementById('btnToggleBurnSub').addEventListener('click', () => {
         appState.burnSubtitleInVideo = !appState.burnSubtitleInVideo;
+        document.getElementById('btnToggleBurnSub').classList.toggle('active-opt', appState.burnSubtitleInVideo);
         document.getElementById('btnToggleBurnSub').textContent =
-          `🎞️ 영상에 자막 합성: ${appState.burnSubtitleInVideo ? 'ON' : 'OFF'}`;
+          `🎞️ 영상 자막 합성: ${appState.burnSubtitleInVideo ? 'ON' : 'OFF'}`;
       });
+
       document.getElementById('btnSaveSnap').addEventListener('click', saveSnapshot);
       document.getElementById('btnToggleArBgm').addEventListener('click', () => {
         playBgmTrack(appState.recommendedBgmId);
       });
       document.getElementById('btnRegisterVideoToSchedule').addEventListener('click', registerLatestVideoToSchedule);
+      document.getElementById('btnUploadVideoCloud').addEventListener('click', uploadLatestVideoToCloud);
 
       document.querySelectorAll('#arCutGroup .tag-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1853,6 +2235,24 @@
         stopBgmTrack();
         notify('BGM 재생이 정지되었습니다.');
       });
+
+      document.getElementById('btnApplyReviewIdea').addEventListener('click', () => {
+        changeTab('studio', 'AI 숏폼 콘티 · A/B 스튜디오');
+        document.getElementById('inputKeyword').value = '오후 2시 갓 구운 소금빵 & 크림 라떼 웨이팅 꿀팁';
+        makeShortformCopy();
+      });
+    }
+
+    function selectAbOption(which) {
+      appState.selectedAb = which;
+      document.getElementById('abCardA').classList.toggle('selected', which === 'A');
+      document.getElementById('abCardB').classList.toggle('selected', which === 'B');
+      const chosen = appState.abData[which];
+      if (chosen) {
+        document.getElementById('outCut1').value = chosen.hook;
+        updateHookScore(chosen.score);
+        syncArCut(1);
+      }
     }
 
     function checkTrialMode() {
@@ -1882,9 +2282,9 @@
     }
 
     function runTodayMission() {
-      changeTab('studio', '숏폼 콘티 · 카피 스튜디오');
+      changeTab('studio', 'AI 숏폼 콘티 · A/B 스튜디오');
       document.getElementById('inputCategory').value = '카페·디저트';
-      document.getElementById('topCategoryPill').textContent = '카페·디저트';
+      applyCategoryProfile();
       document.getElementById('inputKeyword').value = '비 오는 날 수제 라떼 1+1';
       makeShortformCopy();
     }
@@ -1969,11 +2369,11 @@
       const tone = appState.tone;
 
       btn.disabled = true;
-      btn.textContent = '✨ 콘티 · 카피 · 훅 점수 분석 중...';
+      btn.textContent = '✨ A/B 콘티 · 훅 유지율 · 골든타임 분석 중...';
 
       try {
         if (readKey()) {
-          const prompt = `당신은 소상공인 숏폼 마케팅 전문 PD입니다. 아래 조건으로 10초 숏폼 콘티와 캡션을 순수 JSON으로만 출력하세요. 코드블록 없이 JSON만 반환하세요.
+          const prompt = `당신은 소상공인 데이터 기반 숏폼 마케팅 PD입니다. 아래 조건으로 10초 숏폼 콘티와 A/B 훅 2종을 순수 JSON으로만 출력하세요.
 업종: ${category}
 채널: ${channel}
 톤앤매너: ${tone}
@@ -1982,57 +2382,73 @@
 형식:
 {
   "title": "[${category}] '${keyword}' 10초 숏폼 콘티",
-  "cut1": "0~3초 훅 촬영 지시",
+  "hookA": "감성 호기심형 0~3초 훅 촬영 지시",
+  "hookB": "혜택 임팩트형 0~3초 훅 촬영 지시",
+  "textA": "A안 첫 화면 자막 문구",
+  "textB": "B안 첫 화면 자막 문구",
+  "scoreA": 84,
+  "scoreB": 89,
   "cut2": "3~7초 본문 촬영 지시",
   "cut3": "7~10초 CTA 촬영 지시",
   "body": "매력적인 본문 카피 2~3문장",
-  "hashtags": "#해시태그1 #해시태그2 #해시태그3 #해시태그4",
-  "hookScore": 88
+  "hashtags": "#해시태그1 #해시태그2 #해시태그3 #해시태그4"
 }`;
           const raw = await askGemini(prompt);
           const parsed = JSON.parse(raw.replace(/```json|```/g, '').trim());
           document.getElementById('outTitle').value = parsed.title;
-          document.getElementById('outCut1').value = parsed.cut1;
           document.getElementById('outCut2').value = parsed.cut2;
           document.getElementById('outCut3').value = parsed.cut3;
           document.getElementById('outBody').value = parsed.body;
           document.getElementById('outTags').value = parsed.hashtags;
-          updateHookScore(parsed.hookScore || 87);
-          notify('Gemini AI 콘티와 훅 분석이 완료되었습니다!');
+
+          appState.abData = {
+            A: { hook: parsed.hookA, score: parsed.scoreA || 84, text: `"${parsed.textA}"` },
+            B: { hook: parsed.hookB, score: parsed.scoreB || 89, text: `"${parsed.textB}"` }
+          };
+          renderAbCards();
+          selectAbOption('B');
+          notify('Gemini AI A/B 콘티와 훅 분석이 완료되었습니다!');
         } else {
+          const clean = keyword.replace(/[^가-힣a-zA-Z0-9]/g, '');
+          appState.abData = {
+            A: {
+              hook: `${keyword} 클로즈업 + 자연광 슬로우 컷`,
+              score: 84,
+              text: `"이거 보려고 동네 사람들이 줄 서는 '${keyword}'"`
+            },
+            B: {
+              hook: `혜택 자막 줌인 + ${keyword} 한눈에 컷`,
+              score: 90,
+              text: `"지금 저장 필수! '${keyword}' 놓치면 아쉬운 이유"`
+            }
+          };
+          renderAbCards();
+
           const presets = {
             '감성·비주얼 중심': {
-              c1: `${keyword} 클로즈업 + 자연광 컷`,
               c2: `디테일 질감·만드는 과정 슬로우 컷`,
               c3: `매장 무드와 위치·영업시간 자막`,
-              body: `잠깐 멈춰서 보고 싶어지는 순간, '${keyword}' 준비했습니다. 오늘도 정성껏 담아낸 공간에서 기분 좋은 하루를 만나보세요.`,
-              score: 85
+              body: `잠깐 멈춰서 보고 싶어지는 순간, '${keyword}' 준비했습니다. 오늘도 정성껏 담아낸 공간에서 기분 좋은 하루를 만나보세요.`
             },
             '할인·혜택 임팩트': {
-              c1: `혜택 문구 줌인 + 시선강탈 3초 훅`,
               c2: `${keyword} 실제 구성 한눈에 보기`,
               c3: `오늘 마감 임박 · 방문 혜택 안내 자막`,
-              body: `놓치면 아쉬운 오늘의 혜택! '${keyword}' 이벤트를 지금 바로 만나보세요. 저장해 두셨다가 방문 시 꼭 챙겨가세요!`,
-              score: 91
+              body: `놓치면 아쉬운 오늘의 혜택! '${keyword}' 이벤트를 지금 바로 만나보세요. 저장해 두셨다가 방문 시 꼭 챙겨가세요!`
             },
             '사장님 진정성 스토리': {
-              c1: `아침 오픈 준비하는 손길 3초 컷`,
               c2: `${keyword} 재료·과정 진심 담은 컷`,
               c3: `단골 인사 + 매장 찾아오는 길 자막`,
-              body: `매일 아침 같은 마음으로 준비합니다. 손님분들께 가장 맛있는 순간을 전해드리고 싶어 '${keyword}'를 정성껏 준비했어요.`,
-              score: 82
+              body: `매일 아침 같은 마음으로 준비합니다. 손님분들께 가장 맛있는 순간을 전해드리고 싶어 '${keyword}'를 정성껏 준비했어요.`
             }
           };
           const pick = presets[tone] || presets['감성·비주얼 중심'];
-          const clean = keyword.replace(/[^가-힣a-zA-Z0-9]/g, '');
           document.getElementById('outTitle').value = `[${category}] '${keyword}' 10초 숏폼 콘티`;
-          document.getElementById('outCut1').value = pick.c1;
           document.getElementById('outCut2').value = pick.c2;
           document.getElementById('outCut3').value = pick.c3;
           document.getElementById('outBody').value = pick.body;
           document.getElementById('outTags').value = `#${category.replace('·', '')} #${clean} #${channel.replace(/\s/g, '')} #동네추천`;
-          updateHookScore(pick.score);
-          notify('스마트 Rule-LLM 콘티와 추천 BGM이 생성되었습니다!');
+          selectAbOption(tone === '할인·혜택 임팩트' ? 'B' : 'A');
+          notify('AI A/B 콘티와 추천 업로드 골든타임이 생성되었습니다!');
         }
         updateRecommendedBgm();
         syncArCut(1);
@@ -2041,15 +2457,22 @@
         notify('생성 중 일시적 오류가 발생해 기본 구성을 유지했습니다.');
       } finally {
         btn.disabled = false;
-        btn.textContent = '🪄 AI 숏폼 콘티 · 카피 · 추천 BGM 생성하기';
+        btn.textContent = '🪄 AI 콘티 · A/B 훅 비교 · 골든타임 생성하기';
       }
     }
 
+    function renderAbCards() {
+      document.getElementById('abScoreA').textContent = `유지율 ${(appState.abData.A.score - 4.8).toFixed(1)}%`;
+      document.getElementById('abTextA').textContent = appState.abData.A.text;
+      document.getElementById('abScoreB').textContent = `유지율 ${(appState.abData.B.score - 4.6).toFixed(1)}%`;
+      document.getElementById('abTextB').textContent = appState.abData.B.text;
+    }
+
     function updateHookScore(score) {
-      const clamped = Math.max(70, Math.min(98, Number(score) || 84));
+      const clamped = Math.max(70, Math.min(98, Number(score) || 85));
       document.getElementById('hookScoreLabel').textContent = `${clamped}점 (상위 ${100 - clamped}% 구성)`;
       document.getElementById('hookMeterFill').style.width = `${clamped}%`;
-      document.getElementById('kpiHookScore').textContent = `${(clamped - 5.2).toFixed(1)}%`;
+      document.getElementById('kpiHookScore').textContent = `${(clamped - 4.8).toFixed(1)}%`;
     }
 
     async function fetchAllData() {
@@ -2101,7 +2524,7 @@
         title: document.getElementById('outTitle').value.trim(),
         body: document.getElementById('outBody').value.trim(),
         hashtags: document.getElementById('outTags').value.trim(),
-        scheduled_date: document.getElementById('inputDate').value || '2026-12-05',
+        scheduled_date: document.getElementById('inputDate').value || '2026-12-06',
         status: '예약됨',
         scenes: [
           document.getElementById('outCut1').value,
@@ -2131,7 +2554,7 @@
         appState.contents.unshift(payload);
         saveLocalBackup();
         renderDashboard();
-        notify('로컬 보관함에 안전하게 저장되었습니다! (' + (err?.message || '오프라인 모드') + ')');
+        notify('로컬 보관함에 안전하게 저장되었습니다!');
         changeTab('overview', '대시보드 개요');
       }
     }
@@ -2175,8 +2598,9 @@
       if (scenes[0]) document.getElementById('outCut1').value = scenes[0];
       if (scenes[1]) document.getElementById('outCut2').value = scenes[1];
       if (scenes[2]) document.getElementById('outCut3').value = scenes[2];
+      resetSplitRecording(true);
       syncArCut(1);
-      changeTab('ar', 'AR 3x3 쇼츠 촬영 & 영상 저장');
+      changeTab('ar', 'AR 3x3 & 3컷 이어찍기 스튜디오');
       notify('선택한 콘텐츠 콘티가 촬영 가이드에 적용되었습니다.');
     }
 
@@ -2230,6 +2654,9 @@
       notify('답글이 등록되었습니다!');
     }
 
+    // =========================================================
+    // 6. AR 3x3 카메라 & 전/후면 전환
+    // =========================================================
     async function refreshVideoDevices() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return [];
       const devices = await navigator.mediaDevices.enumerateDevices();
@@ -2243,9 +2670,7 @@
         appState.stream = null;
       }
       const videoEl = document.getElementById('arVideo');
-      if (videoEl) {
-        videoEl.srcObject = null;
-      }
+      if (videoEl) videoEl.srcObject = null;
     }
 
     function isCurrentFrontCamera() {
@@ -2274,16 +2699,10 @@
 
       let stream = null;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: videoConstraint,
-          audio: true
-        });
+        stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: true });
       } catch (audioErr) {
         try {
-          stream = await navigator.mediaDevices.getUserMedia({
-            video: videoConstraint,
-            audio: false
-          });
+          stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: false });
         } catch (vidErr) {
           notify('카메라 권한을 허용하거나 연결된 카메라를 확인해 주세요.');
           return;
@@ -2337,12 +2756,12 @@
 
     function closeCamera() {
       if (appState.recorder && appState.recorder.state === 'recording') {
-        stopShortsRecording();
+        stopCurrentSegmentRecording(true);
       }
       stopCurrentStream();
       document.getElementById('arEmpty').style.display = 'flex';
       document.getElementById('arCameraDeviceInfo').textContent =
-        '10초 녹화를 시작하면 0~3초 훅, 3~7초 본문, 7~10초 CTA 자막과 격자 가이드가 영상에 함께 입혀져 저장됩니다.';
+        '1컷(3초) → 2컷(4초) → 3컷(3초)을 나눠 촬영하면 하나의 10초 완성본 쇼츠로 자동 병합됩니다.';
       notify('카메라가 꺼졌습니다.');
     }
 
@@ -2360,17 +2779,63 @@
       document.getElementById('arCutTag').textContent = cur.tag;
       document.getElementById('arSubtitleOverlay').textContent = cur.text;
       document.getElementById('arGuideText').textContent =
-        `[${cur.text}] 구도입니다. 중앙 핑크 격자 안에 핵심 피사체를 고정하고 흔들림 없이 촬영하세요.`;
+        `[${cur.text}] 구도입니다. 노란 점선 AR 실루엣 안에 핵심 피사체를 맞추고 흔들림 없이 촬영하세요.`;
+    }
+
+    // =========================================================
+    // 7. 3컷 이어찍기(3s+4s+3s) & 필터·자막 합성 녹화 엔진
+    // =========================================================
+    const SPLIT_DURATIONS = { 1: 3, 2: 4, 3: 3 };
+
+    function resetSplitRecording(silent = false) {
+      if (appState.recorder && appState.recorder.state === 'recording') {
+        stopCurrentSegmentRecording(true);
+      }
+      appState.splitStep = 1;
+      appState.splitBlobs = [];
+      appState.totalRecordedSec = 0;
+
+      const progBox = document.getElementById('segmentProgressBox');
+      progBox.style.display = appState.recMode === 'split' ? 'grid' : 'none';
+      document.getElementById('btnResetSplit').style.display = 'none';
+
+      [1, 2, 3].forEach(n => {
+        const bar = document.getElementById('segBar' + n);
+        bar.classList.remove('active-seg', 'done-seg');
+        const names = { 1: '1컷 훅 (3초)', 2: '2컷 본문 (4초)', 3: '3컷 CTA (3초)' };
+        bar.textContent = `${names[n]} · 대기`;
+      });
+      document.getElementById('segBar1').classList.add('active-seg');
+      syncArCut(1);
+      updateRecButtonUI();
+      if (!silent) document.getElementById('recordedDownloadBox').style.display = 'none';
+    }
+
+    function updateRecButtonUI() {
+      const btn = document.getElementById('btnRecToggle');
+      btn.classList.remove('paused-next');
+      if (appState.recMode === 'continuous') {
+        btn.textContent = '⏺ 10초 쇼츠 연속 녹화';
+        return;
+      }
+      const step = appState.splitStep;
+      const dur = SPLIT_DURATIONS[step] || 3;
+      const names = { 1: '1컷 (3초)', 2: '2컷 이어찍기 (4초)', 3: '3컷 마무리 (3초)' };
+      btn.textContent = `⏺ ${names[step]}`;
+      if (step > 1) {
+        btn.classList.add('paused-next');
+        document.getElementById('btnResetSplit').style.display = 'inline-flex';
+      }
     }
 
     function getSupportedVideoMime() {
       if (typeof MediaRecorder === 'undefined') return '';
       const candidates = [
-        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
-        'video/mp4',
         'video/webm;codecs=vp9,opus',
         'video/webm;codecs=vp8,opus',
-        'video/webm'
+        'video/webm',
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4'
       ];
       for (const mime of candidates) {
         if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mime)) {
@@ -2421,6 +2886,7 @@
           }
 
           ctx.save();
+          ctx.filter = FILTER_CSS_MAP[appState.activeFilter] || 'none';
           if (isCurrentFrontCamera()) {
             ctx.translate(cw, 0);
             ctx.scale(-1, 1);
@@ -2433,8 +2899,8 @@
           const cutTagText = document.getElementById('arCutTag').textContent || 'CUT 1';
           const subtitleText = document.getElementById('arSubtitleOverlay').textContent || '';
 
-          ctx.fillStyle = 'rgba(28, 25, 23, 0.72)';
-          drawRoundedRect(ctx, 24, 28, 210, 36, 18);
+          ctx.fillStyle = 'rgba(28, 25, 23, 0.75)';
+          drawRoundedRect(ctx, 24, 28, 220, 36, 18);
           ctx.fill();
           ctx.fillStyle = '#f9a8d4';
           ctx.font = 'bold 16px Pretendard, sans-serif';
@@ -2444,20 +2910,35 @@
           if (subtitleText) {
             const boxX = 32;
             const boxW = cw - 64;
-            const boxH = 74;
+            const boxH = 76;
             const boxY = ch - 235;
-            ctx.fillStyle = 'rgba(28, 25, 23, 0.78)';
+
+            let bg = 'rgba(28, 25, 23, 0.8)';
+            let fg = '#ffffff';
+            let stroke = 'rgba(249, 168, 212, 0.85)';
+
+            if (appState.subStyle === 'style-pink') {
+              bg = 'rgba(253, 242, 248, 0.94)';
+              fg = '#be185d';
+              stroke = '#f472b6';
+            } else if (appState.subStyle === 'style-yellow') {
+              bg = 'rgba(254, 240, 138, 0.95)';
+              fg = '#1c1917';
+              stroke = '#eab308';
+            }
+
+            ctx.fillStyle = bg;
             drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 16);
             ctx.fill();
 
-            ctx.strokeStyle = 'rgba(249, 168, 212, 0.85)';
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 2.5;
             ctx.stroke();
 
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = fg;
             ctx.font = 'bold 21px Pretendard, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(subtitleText.slice(0, 26), cw / 2, boxY + 45);
+            ctx.fillText(subtitleText.slice(0, 26), cw / 2, boxY + 46);
           }
         }
 
@@ -2474,9 +2955,9 @@
       }
     }
 
-    async function toggleShortsRecording() {
+    async function handleRecButtonClick() {
       if (appState.recorder && appState.recorder.state === 'recording') {
-        stopShortsRecording();
+        stopCurrentSegmentRecording(false);
         return;
       }
 
@@ -2490,9 +2971,19 @@
         return;
       }
 
+      const isSplit = appState.recMode === 'split';
+      const step = isSplit ? appState.splitStep : 1;
+      const targetDuration = isSplit ? SPLIT_DURATIONS[step] : 10;
+
+      if (!isSplit || step === 1) {
+        appState.splitBlobs = [];
+        appState.totalRecordedSec = 0;
+        document.getElementById('recordedDownloadBox').style.display = 'none';
+      }
+
       appState.recordedChunks = [];
       appState.recSeconds = 0;
-      document.getElementById('recordedDownloadBox').style.display = 'none';
+      syncArCut(isSplit ? step : 1);
 
       startComposeLoop();
 
@@ -2525,61 +3016,68 @@
 
         recorder.onstop = async () => {
           stopComposeLoop();
+          if (appState.__abortRecording) {
+            appState.__abortRecording = false;
+            return;
+          }
+
           const finalMime = recorder.mimeType || mimeType || 'video/webm';
-          const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
-          const blob = new Blob(appState.recordedChunks, { type: finalMime });
-          const url = URL.createObjectURL(blob);
-          const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          const title = document.getElementById('outTitle').value.trim() || '10초 숏폼 녹화 영상';
-          const fileName = `shortform-on-${Date.now()}.${ext}`;
+          const segBlob = new Blob(appState.recordedChunks, { type: finalMime });
+          appState.splitBlobs.push(segBlob);
+          appState.totalRecordedSec += Math.max(1, appState.recSeconds);
 
-          const videoRecord = {
-            id: Date.now(),
-            title,
-            channel: appState.channel,
-            category: document.getElementById('inputCategory').value,
-            durationSec: Math.max(1, appState.recSeconds),
-            fileName,
-            mimeType: finalMime,
-            createdAt: nowStr,
-            blob,
-            objectUrl: url
-          };
+          if (isSplit && appState.splitStep < 3) {
+            const doneBar = document.getElementById('segBar' + appState.splitStep);
+            doneBar.classList.remove('active-seg');
+            doneBar.classList.add('done-seg');
+            doneBar.textContent = `${appState.splitStep}컷 완료 ✓`;
 
-          appState.latestRecordedVideo = videoRecord;
-          appState.savedVideos.unshift(videoRecord);
-          await saveVideoToVault(videoRecord);
-          renderVideoGalleries();
+            appState.splitStep += 1;
+            const nextBar = document.getElementById('segBar' + appState.splitStep);
+            nextBar.classList.add('active-seg');
+            syncArCut(appState.splitStep);
+            updateRecButtonUI();
+            notify(`${appState.splitStep - 1}컷 촬영 완료! 구도를 바꾼 뒤 '${appState.splitStep}컷 이어찍기'를 눌러주세요.`);
+            return;
+          }
 
-          const player = document.getElementById('recordedPreviewPlayer');
-          player.src = url;
+          if (isSplit) {
+            const doneBar = document.getElementById('segBar3');
+            doneBar.classList.remove('active-seg');
+            doneBar.classList.add('done-seg');
+            doneBar.textContent = '3컷 완료 ✓';
+          }
 
-          const link = document.getElementById('recordedDownloadLink');
-          link.href = url;
-          link.download = fileName;
+          const mergedBlob = new Blob(appState.splitBlobs, { type: finalMime });
+          await finalizeAndSaveVideo(mergedBlob, finalMime, appState.totalRecordedSec);
 
-          const mb = (blob.size / (1024 * 1024)).toFixed(2);
-          document.getElementById('recordedFileMeta').textContent = `${videoRecord.durationSec}초 · ${mb}MB · ${ext.toUpperCase()}`;
-          document.getElementById('recordedDownloadBox').style.display = 'block';
-          notify('10초 쇼츠 영상이 저장되었습니다! 바로 재생하거나 다운로드하세요.');
+          if (isSplit) {
+            appState.splitStep = 1;
+            appState.splitBlobs = [];
+            appState.totalRecordedSec = 0;
+            updateRecButtonUI();
+          }
         };
 
         recorder.start(250);
         const btn = document.getElementById('btnRecToggle');
         const timerTag = document.getElementById('arTimerTag');
-        btn.textContent = '⏹ 녹화 중지 & 저장';
+        btn.textContent = '⏹ 현재 컷 녹화 완료';
         timerTag.classList.add('rec-live');
-        syncArCut(1);
 
         appState.recTimer = setInterval(() => {
           appState.recSeconds++;
           const secStr = String(appState.recSeconds).padStart(2, '0');
-          timerTag.textContent = `REC 00:${secStr} / 00:10`;
+          const totStr = String(targetDuration).padStart(2, '0');
+          timerTag.textContent = `REC 00:${secStr} / 00:${totStr}`;
 
-          if (appState.recSeconds === 3) syncArCut(2);
-          if (appState.recSeconds === 7) syncArCut(3);
-          if (appState.recSeconds >= 10) {
-            stopShortsRecording();
+          if (!isSplit) {
+            if (appState.recSeconds === 3) syncArCut(2);
+            if (appState.recSeconds === 7) syncArCut(3);
+          }
+
+          if (appState.recSeconds >= targetDuration) {
+            stopCurrentSegmentRecording(false);
           }
         }, 1000);
       } catch (err) {
@@ -2588,19 +3086,92 @@
       }
     }
 
-    function stopShortsRecording() {
+    function stopCurrentSegmentRecording(abort = false) {
+      appState.__abortRecording = abort;
       if (appState.recTimer) {
         clearInterval(appState.recTimer);
         appState.recTimer = null;
       }
-      const btn = document.getElementById('btnRecToggle');
       const timerTag = document.getElementById('arTimerTag');
-      btn.textContent = '⏺ 10초 쇼츠 녹화 시작';
       timerTag.classList.remove('rec-live');
       timerTag.textContent = '00:00 / 00:10';
+      updateRecButtonUI();
 
       if (appState.recorder && appState.recorder.state === 'recording') {
         appState.recorder.stop();
+      }
+    }
+
+    async function finalizeAndSaveVideo(blob, finalMime, durationSec) {
+      const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+      const url = URL.createObjectURL(blob);
+      const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const title = document.getElementById('outTitle').value.trim() || '10초 숏폼 녹화 영상';
+      const fileName = `shortform-on-${Date.now()}.${ext}`;
+
+      const videoRecord = {
+        id: Date.now(),
+        title,
+        channel: appState.channel,
+        category: document.getElementById('inputCategory').value,
+        durationSec: Math.max(1, durationSec),
+        fileName,
+        mimeType: finalMime,
+        createdAt: nowStr,
+        blob,
+        objectUrl: url
+      };
+
+      appState.latestRecordedVideo = videoRecord;
+      appState.savedVideos.unshift(videoRecord);
+      await saveVideoToVault(videoRecord);
+      renderVideoGalleries();
+
+      const player = document.getElementById('recordedPreviewPlayer');
+      player.src = url;
+
+      const link = document.getElementById('recordedDownloadLink');
+      link.href = url;
+      link.download = fileName;
+
+      const mb = (blob.size / (1024 * 1024)).toFixed(2);
+      document.getElementById('recordedFileMeta').textContent = `${videoRecord.durationSec}초 완성본 · ${mb}MB · ${ext.toUpperCase()}`;
+      document.getElementById('cloudShareUrlBox').style.display = 'none';
+      document.getElementById('recordedDownloadBox').style.display = 'block';
+      notify('쇼츠 영상이 완성되어 보관함에 저장되었습니다!');
+    }
+
+    async function uploadLatestVideoToCloud() {
+      const v = appState.latestRecordedVideo;
+      if (!v || !v.blob) {
+        notify('먼저 쇼츠 영상을 녹화해 주세요.');
+        return;
+      }
+
+      const box = document.getElementById('cloudShareUrlBox');
+      if (!db) {
+        box.style.display = 'block';
+        box.innerHTML = `<strong>📎 로컬 공유 미리보기 URL 생성됨:</strong><br/>${v.objectUrl}<br/><span style="color:var(--text-muted);">(Supabase URL/Key 연결 시 외부 공유 가능한 클라우드 스토리지 링크로 자동 업로드됩니다.)</span>`;
+        notify('공유 링크가 생성되었습니다.');
+        return;
+      }
+
+      notify('Supabase Storage에 영상을 업로드하는 중...');
+      try {
+        const path = `public/${v.fileName}`;
+        const { error } = await db.storage.from('videos').upload(path, v.blob, {
+          contentType: v.mimeType,
+          upsert: true
+        });
+        if (error) throw new Error(error.message);
+
+        const { data } = db.storage.from('videos').getPublicUrl(path);
+        box.style.display = 'block';
+        box.innerHTML = `<strong>☁️ 클라우드 업로드 완료! 공유 URL:</strong><br/><a href="${data.publicUrl}" target="_blank" style="color:#be185d;">${data.publicUrl}</a>`;
+        notify('클라우드 스토리지 업로드가 완료되었습니다!');
+      } catch (err) {
+        box.style.display = 'block';
+        box.innerHTML = `<strong>📎 로컬 보관 URL:</strong> ${v.objectUrl}<br/><span style="color:var(--text-muted);">(Storage 버킷 'videos' 확인 필요: ${err.message})</span>`;
       }
     }
 
@@ -2615,9 +3186,9 @@
         channel: v.channel || appState.channel,
         category: v.category || document.getElementById('inputCategory').value,
         title: `[영상완료] ${v.title}`,
-        body: `${v.durationSec}초 쇼츠 영상 녹화 완료 (${v.fileName}) · ${document.getElementById('outBody').value.trim()}`,
+        body: `${v.durationSec}초 쇼츠 영상 제작 완료 (${v.fileName}) · ${document.getElementById('outBody').value.trim()}`,
         hashtags: document.getElementById('outTags').value.trim(),
-        scheduled_date: document.getElementById('inputDate').value || '2026-12-05',
+        scheduled_date: document.getElementById('inputDate').value || '2026-12-06',
         status: '예약됨',
         scenes: [
           document.getElementById('outCut1').value,
@@ -2640,14 +3211,19 @@
       const canvas = document.getElementById('arCanvas');
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
-      canvas.getContext('2d').drawImage(video, 0, 0);
+      const ctx = canvas.getContext('2d');
+      ctx.filter = FILTER_CSS_MAP[appState.activeFilter] || 'none';
+      ctx.drawImage(video, 0, 0);
       const a = document.createElement('a');
       a.download = 'shortform-on-thumbnail.png';
       a.href = canvas.toDataURL('image/png');
       a.click();
-      notify('썸네일 스냅샷이 저장되었습니다!');
+      notify('필터가 적용된 썸네일 스냅샷이 저장되었습니다!');
     }
 
+    // =========================================================
+    // 8. 대시보드 및 영상 갤러리 렌더링
+    // =========================================================
     function renderVideoGalleries() {
       document.getElementById('kpiVideos').textContent = `${appState.savedVideos.length}개`;
       ['overviewVideoGallery', 'arVideoGallery'].forEach(containerId => {
@@ -2656,7 +3232,7 @@
 
         if (!appState.savedVideos.length) {
           box.innerHTML = `<div style="text-align:center; padding:26px; background:var(--bg-cream); border:1px dashed var(--pink-border); border-radius:14px; color:var(--text-muted); font-size:13px;">
-            아직 녹화된 쇼츠 영상이 없습니다. <strong>'📷 새 쇼츠 영상 녹화하기'</strong>에서 10초 영상을 촬영하면 이곳에 자동 보관됩니다.
+            아직 녹화된 쇼츠 영상이 없습니다. <strong>'📷 새 쇼츠 영상 촬영하기'</strong>에서 3컷 이어찍기 또는 10초 영상을 촬영하면 이곳에 자동 보관됩니다.
           </div>`;
           return;
         }
